@@ -740,50 +740,7 @@
                         return;
                     }
 
-                    // === IDE STYLE FOR ALL CODE BLOCKS ===
-                    {
-                        // Always use IDE style (even for shell commands)
-                        var displayLang = lang ? (LANG_LABELS[lang] || lang) : 'Text';
-                        var wrapper = document.createElement('div');
-                        wrapper.className = 'ide-wrapper';
-                        var header = document.createElement('div');
-                        header.className = 'ide-header';
-                        var headerLeft = document.createElement('div');
-                        headerLeft.className = 'ide-header-left';
-                        var langIcon = document.createElement('span');
-                        langIcon.className = 'ide-lang-icon lang-' + (lang || 'text');
-                        langIcon.textContent = (lang || 'T').substring(0, 2).toUpperCase();
-                        headerLeft.appendChild(langIcon);
-                        var copyBtn = document.createElement('button');
-                        copyBtn.type = 'button';
-                        copyBtn.className = 'ide-copy';
-                        copyBtn.innerHTML = copyIcon;
-                        copyBtn.addEventListener('click', function() {
-                            var text = code ? code.textContent : pre.textContent;
-                            navigator.clipboard.writeText(text).then(function() {
-                                copyBtn.classList.add('copied');
-                                copyBtn.innerHTML = checkIcon;
-                                setTimeout(function() { copyBtn.classList.remove('copied'); copyBtn.innerHTML = copyIcon; }, 2000);
-                            });
-                        });
-                        header.appendChild(headerLeft);
-                        header.appendChild(copyBtn);
-                        wrapper.appendChild(header);
-                        pre.parentNode.insertBefore(wrapper, pre);
-                        wrapper.appendChild(pre);
-
-                        // Apply Prism.js for syntax coloring (autoloader handles all languages)
-                        if (code && window.Prism) {
-                            if (lang && lang !== 'text') {
-                                code.className = 'language-' + lang;
-                            }
-                            if (Prism.plugins && Prism.plugins.autoloader) {
-                                Prism.plugins.autoloader.languages_path =
-                                    'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/';
-                            }
-                            try { Prism.highlightElement(code); } catch(e) {}
-                        }
-                    }
+                    // Regular code blocks are built by the site-wide script in baseof.html.
                 } catch(e) { /* skip on error */ }
             })(allPres[k]);
         }

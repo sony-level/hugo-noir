@@ -1,0 +1,15 @@
+{{/* Community and student roles (not jobs). Context: the page. */}}
+{{ $data := index site.Data .Language.Lang "community" }}
+{{ with $data.community }}
+<ul class="pf-community">
+  {{ range . }}
+  <li data-reveal>
+    <h3 class="pf-community-role">{{ .role }}</h3>
+    <p class="pf-community-org">
+      {{ if .link }}<a class="pf-link" href="{{ .link }}" target="_blank" rel="noopener noreferrer">{{ .organization }}<span class="sr-only"> ({{ T "opensNewTab" }})</span></a>{{ else }}{{ .organization }}{{ end }}
+    </p>
+    {{ with .description }}<p>{{ . }}</p>{{ end }}
+  </li>
+  {{ end }}
+</ul>
+{{ end }}

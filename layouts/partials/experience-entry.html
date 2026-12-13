@@ -1,0 +1,30 @@
+{{/* One experience entry: context → contribution → result.
+     Context: dict "exp" (entry from data/<lang>/experience.toml), "headingLevel" (3 or 2). */}}
+{{ $e := .exp }}
+{{ $tag := printf "h%d" (.headingLevel | default 3) }}
+<article class="pf-entry" data-reveal>
+  <div class="pf-entry-top">
+    <span class="pf-entry-company">
+      {{ if $e.company_link }}
+      <a href="{{ $e.company_link }}" target="_blank" rel="noopener noreferrer">{{ $e.company }}<span class="sr-only"> ({{ T "opensNewTab" }})</span></a>
+      {{ else }}{{ $e.company }}{{ end }}
+    </span>
+    <span>{{ $e.period }}{{ with $e.country }} · {{ . }}{{ end }}</span>
+  </div>
+  {{ printf "<%s class=\"pf-entry-role\">" $tag | safeHTML }}{{ $e.role }}{{ if $e.current }}<span class="pf-current">{{ T "currentRole" }}</span>{{ end }}{{ printf "</%s>" $tag | safeHTML }}
+  {{ if or $e.context $e.contribution $e.result }}
+  <dl class="pf-facts">
+    {{ with $e.context }}<div><dt>{{ T "contextLabel" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{ with $e.contribution }}<div><dt>{{ T "contributionLabel" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{ with $e.result }}<div><dt>{{ T "resultLabel" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+  </dl>
+  {{ else }}
+  <p class="pf-entry-meta">{{ $e.description }}</p>
+  {{ end }}
+  {{ if or $e.proof_url $e.slug }}
+  <div class="pf-entry-links">
+    {{ with $e.proof_url }}<a class="pf-link" href="{{ . | relLangURL }}">{{ $e.proof_label }}</a>{{ end }}
+    {{ with $e.slug }}<a class="pf-link" href="{{ printf "experience/%s/" . | absLangURL }}">{{ T "viewDetails" }}<span class="sr-only">: {{ $e.company }}</span></a>{{ end }}
+  </div>
+  {{ end }}
+</article>

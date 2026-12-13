@@ -1,0 +1,51 @@
+{{/* One featured project card.
+     Context: the project map from data/<lang>/projects.toml.
+     Structure: problem → role → contribution → technical decision → result → proof. */}}
+{{ $p := . }}
+{{ $detail := printf "projects/%s/" $p.slug | absLangURL }}
+<article class="pf-card" data-reveal aria-labelledby="project-{{ $p.slug }}">
+  {{ with $p.images }}
+  <div class="pf-card-media{{ if eq $p.slug "kiddoo-devops-platform" }} is-contain{{ end }}">
+    <img src="{{ index . 0 }}" alt="{{ $p.image_alt | default $p.title }}" loading="lazy" decoding="async">
+  </div>
+  {{ end }}
+  <div class="pf-card-body">
+    {{ with $p.label }}<span class="pf-badge">{{ . }}</span>{{ end }}
+    <h3 class="pf-card-title" id="project-{{ $p.slug }}"><a href="{{ $detail }}">{{ $p.title }}</a></h3>
+    <dl class="pf-facts">
+      {{ with $p.problem }}<div class="pf-wide"><dt>{{ T "problemLabel" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with $p.role }}<div><dt>{{ T "roleLabel" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with $p.contribution }}<div{{ if not $p.role }} class="pf-wide"{{ end }}><dt>{{ T "contributionLabel" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with $p.pipeline }}
+      <div class="pf-wide">
+        <dt>{{ T "pipelineLabel" }}</dt>
+        <dd>
+          <ol class="pf-pipeline">
+            {{ range . }}<li><span>{{ . }}</span></li>{{ end }}
+          </ol>
+        </dd>
+      </div>
+      {{ end }}
+      {{ with $p.decision }}<div><dt>{{ T "decisionLabel" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with $p.result }}<div><dt>{{ T "resultLabel" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with $p.proof }}
+      <div class="pf-wide">
+        <dt>{{ T "proofLabel" }}</dt>
+        <dd>
+          <ul class="pf-proof">
+            {{ range . }}
+              {{ $external := hasPrefix .url "http" }}
+              <li>
+                <a href="{{ if $external }}{{ .url }}{{ else }}{{ .url | relLangURL }}{{ end }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+                  {{ .label }}{{ if $external }}<span class="sr-only"> ({{ T "opensNewTab" }})</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>{{ end }}
+                </a>
+              </li>
+            {{ end }}
+          </ul>
+        </dd>
+      </div>
+      {{ end }}
+    </dl>
+    <p><a class="pf-link" href="{{ $detail }}">{{ T "caseStudy" }}<span class="sr-only">: {{ $p.title }}</span></a></p>
+  </div>
+</article>

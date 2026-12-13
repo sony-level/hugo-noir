@@ -23,7 +23,7 @@ other = "Blogs"
 other = "View All"
 
 [viewDetails]
-other = "View Details"
+other = "View details"
 
 [viewCV]
 other = "View CV"
@@ -57,4 +57,173 @@ other = "Take a look at my"
 
 [glossaryToggle]
 other = "Glossary mode"
+
+
+# Portfolio home and shared sections
+[siteDescription]
+other = "Level Sony M., Software Engineering Apprentice at INSEE. Kubernetes migration, Studysen open-source mobile app, CI/CD and GitOps projects."
+
+[homeTitle]
+other = "Level Sony M. - Software Engineering Apprentice at INSEE"
+
+[openCV]
+other = "View CV"
+
+[openCVLabel]
+other = "View CV (PDF, opens in a new tab)"
+
+[seeSelectedProjects]
+other = "Selected projects"
+
+[openGitHub]
+other = "GitHub"
+
+[selectedProjectsTitle]
+other = "Selected projects"
+
+[otherProjectsTitle]
+other = "Other projects"
+
+[allProjects]
+other = "All projects"
+
+[problemLabel]
+other = "Problem"
+
+[roleLabel]
+other = "My role"
+
+[contributionLabel]
+other = "My contribution"
+
+[decisionLabel]
+other = "Technical decision"
+
+[resultLabel]
+other = "Result"
+
+[proofLabel]
+other = "Proof"
+
+[pipelineLabel]
+other = "Delivery path"
+
+[caseStudy]
+other = "Read the case study"
+
+[contextLabel]
+other = "Context"
+
+
+[communityTitle]
+other = "Community & Leadership"
+
+[articlesTitle]
+other = "Articles"
+
+[allArticles]
+other = "All articles"
+
+[contactTitle]
+other = "Contact"
+
+[contactText]
+other = "Open to discussing software engineering, Kubernetes and mobile projects."
+
+[contactPage]
+other = "Contact page"
+
+[currentRole]
+other = "Current"
+
+[opensNewTab]
+other = "opens in a new tab"
+
+[languageLabel]
+other = "Change language"
+
+[themeToggle]
+other = "Toggle dark mode"
+
+# Project and experience detail pages
+[backToExperience]
+other = "Back to Experience"
+
+[backToProjects]
+other = "Back to Projects"
+
+[challenges]
+other = "Challenges"
+
+[comments]
+other = "Comments"
+
+[commentsRequireJS]
+other = "Comments require JavaScript and a GitHub account."
+
+[downloadApp]
+other = "Download the app"
+
+[downloadOn]
+other = "Download on the"
+
+[getItOn]
+other = "GET IT ON"
+
+[ghLoginDescShort]
+other = "To comment through GitHub Discussions"
+
+[ghLoginTitle]
+other = "Sign in with GitHub"
+
+[how]
+other = "How"
+
+[human]
+other = "Human"
+
+[insights]
+other = "Other"
+
+[missions]
+other = "Missions"
+
+[nextProject]
+other = "Next project"
+
+[overview]
+other = "Overview"
+
+[prevProject]
+other = "Previous project"
+
+[readArticle]
+other = "Article"
+
+[responsibilities]
+other = "Responsibilities"
+
+[share]
+other = "Share"
+
+[tableOfContents]
+other = "Table of contents"
+
+[technical]
+other = "Technical"
+
+[techUsed]
+other = "Technologies & Tools"
+
+[videoNotSupported]
+other = "Your browser does not support HTML5 video."
+
+[visitSite]
+other = "Visit"
+
+[what]
+other = "What"
+
+[why]
+other = "Why"
 
