@@ -1,0 +1,382 @@
+{{/*
+  lanyard-badge: decorative hanging badge (strap, D-ring, lobster clasp, two cards).
+
+  Context: the author map from data/<lang>/author.toml. Settings live in
+  [author.badge] there:
+    portrait = "/images/author_picture.png"   # front card picture
+    logo     = "/images/badge/isen-logo.png"  # back card logo (static/ path)
+    role     = "…"                             # defaults to author.headline
+
+  The whole badge is aria-hidden: the name and role are already announced by
+  the hero heading. The back-card logo is shown only once the file exists in
+  static/, otherwise its slot stays empty.
+
+  Motion: on load the badge is released slightly tilted, drops until the strap
+  catches, then swings a few times and settles (CSS only, ~2.8 s). A light
+  sway on hover with a fine pointer, and a damped swing while the page scrolls
+  (static/js/lanyard-scroll.js). All motion is declared inside
+  prefers-reduced-motion: no-preference, so the badge is otherwise shown
+  directly in its final, hanging position.
+*/}}
+{{ $a := . }}
+{{ $b := $a.badge | default dict }}
+{{ $portrait := $b.portrait | default $a.photo }}
+{{ $role := $b.role | default $a.headline }}
+{{ $logo := $b.logo }}
+{{ $hasLogo := and $logo (fileExists (path.Join "static" $logo)) }}
+<div class="lanyard" aria-hidden="true">
+  <div class="lanyard-swing">
+    <div class="lanyard-sway">
+      <div class="lanyard-ribbon"><span class="lanyard-grommet"></span></div>
+
+      <div class="lanyard-card lanyard-card--back">
+        <span class="lanyard-hole"></span>
+        <div class="lanyard-logo">
+          {{ if $hasLogo }}<img src="{{ partial "versioned-url.html" $logo }}" alt="" loading="lazy" decoding="async">{{ end }}
+        </div>
+      </div>
+
+      <div class="lanyard-card lanyard-card--front">
+        <div class="lanyard-photo">
+          {{ with $portrait }}<img class="lanyard-portrait" src="{{ partial "versioned-url.html" . }}" alt="" decoding="async">{{ end }}
+        </div>
+        <span class="lanyard-hole"></span>
+        <div class="lanyard-band">
+          <p class="lanyard-name">{{ $a.name }}</p>
+          {{ with $role }}<p class="lanyard-role">{{ . }}</p>{{ end }}
+        </div>
+      </div>
+
+      <svg class="lanyard-clasp" viewBox="0 0 60 120" focusable="false">
+        <defs>
+          <linearGradient id="lanyard-metal" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#7f8892"/>
+            <stop offset=".3" stop-color="#f3f5f7"/>
+            <stop offset=".55" stop-color="#bcc3cb"/>
+            <stop offset="1" stop-color="#727a84"/>
+          </linearGradient>
+          <linearGradient id="lanyard-metal-v" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6f7f9"/>
+            <stop offset="1" stop-color="#8e969f"/>
+          </linearGradient>
+        </defs>
+        <!-- D-ring: the strap folds over its straight top bar -->
+        <path d="M12 6 H48 V12 A18 18 0 0 1 12 12 Z" fill="none" stroke="url(#lanyard-metal-v)" stroke-width="3.6" stroke-linejoin="round"/>
+        <path d="M15.5 15 A14.5 14.5 0 0 0 23 26" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>
+        <!-- swivel eye and barrel -->
+        <rect x="26" y="28" width="8" height="9" rx="3" fill="none" stroke="url(#lanyard-metal)" stroke-width="2.6"/>
+        <rect x="23.5" y="37" width="13" height="17" rx="3.5" fill="url(#lanyard-metal)"/>
+        <rect x="23.5" y="44" width="13" height="2" fill="#5f6770" opacity=".45"/>
+        <rect x="26" y="39" width="2.4" height="13" rx="1.2" fill="#ffffff" opacity=".7"/>
+        <!-- lobster clasp body (hollow), in front of the card hole -->
+        <path fill="url(#lanyard-metal)" fill-rule="evenodd"
+              d="M30 53 C43 57 45 74 43 89 C41 103 35 113 30 116 C25 113 19 103 17 89 C15 74 17 57 30 53 Z
+                 M30 63 C36 67 37.5 79 35.5 91 C34.5 99 32 104 30 106 C28 104 25.5 99 24.5 91 C22.5 79 24 67 30 63 Z"/>
+        <!-- spring lever -->
+        <rect x="41" y="66" width="5" height="15" rx="2" fill="url(#lanyard-metal-v)"/>
+        <!-- highlights -->
+        <path d="M20.5 74 C19.5 83 20.5 95 24 104" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+        <path d="M33 56 C38 59 40.5 64 41.5 69" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<style>
+  .lanyard {
+    /* one rem-based unit scales the whole badge with the root font size and zoom */
+    --u: 0.0625rem;
+    --lanyard-drop: 3.75rem;
+    --lanyard-amp: 7deg;
+    --lanyard-shift: calc(56 * var(--u)); /* keeps the wider swings away from the text column */
+    --lanyard-extra: calc(100 * var(--u)); /* strap hidden above the visible top */
+    --lanyard-blue-1: #1e3fb8;
+    --lanyard-blue-2: #2f54eb;
+    --lanyard-blue-3: #4b6cf5;
+    --lanyard-photo-bg: radial-gradient(120% 90% at 50% 20%, #f1f4ff 0%, #dde4f7 55%, #cdd6ee 100%);
+    --lanyard-back-bg: #ffffff;
+    --lanyard-hole-bg: #e5e7eb;
+    /* soft key light from the top left: shadows fall down and to the right */
+    --lanyard-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.14),
+      4px 10px 18px -4px rgba(15, 23, 42, 0.22),
+      18px 34px 48px -16px rgba(15, 23, 42, 0.42);
+    --lanyard-edge: rgba(148, 163, 184, 0.5);
+    --lanyard-rim: rgba(255, 255, 255, 0.75);
+    --lanyard-gloss: rgba(255, 255, 255, 0.55);
+    --lanyard-grain: 0.2;
+    --lanyard-back-blur: 0.35px;
+    position: relative;
+    width: calc(300 * var(--u));
+    height: calc(548 * var(--u));
+    /* the strap emerges from the top edge; sides and bottom stay unclipped */
+    clip-path: inset(0 -260px -260px -260px);
+    pointer-events: none;
+  }
+  html.dark .lanyard {
+    --lanyard-photo-bg: radial-gradient(120% 90% at 50% 20%, #3b4a66 0%, #26324a 55%, #1b2436 100%);
+    --lanyard-back-bg: #f8fafc;
+    --lanyard-hole-bg: #121212;
+    --lanyard-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      4px 10px 18px -4px rgba(0, 0, 0, 0.5),
+      18px 34px 48px -16px rgba(0, 0, 0, 0.8);
+    --lanyard-edge: rgba(148, 163, 184, 0.3);
+    --lanyard-rim: rgba(255, 255, 255, 0.16);
+    --lanyard-gloss: rgba(255, 255, 255, 0.22);
+    --lanyard-grain: 0.28;
+  }
+
+  .lanyard-swing,
+  .lanyard-sway {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--lanyard-extra) * -1);
+    height: calc(100% + var(--lanyard-extra));
+    /* pivot = the attachment point at the visible top edge */
+    transform-origin: 50% var(--lanyard-extra);
+  }
+  .lanyard-swing { left: var(--lanyard-shift); right: calc(var(--lanyard-shift) * -1); }
+  .lanyard-sway { top: 0; left: 0; right: 0; height: 100%; }
+
+  /* Strap: woven texture, stitched seams, a metal grommet */
+  .lanyard-ribbon {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    z-index: 4;
+    width: calc(34 * var(--u));
+    height: calc(var(--lanyard-extra) + 96 * var(--u));
+    transform: translateX(-50%);
+    border-radius: 0 0 calc(3 * var(--u)) calc(3 * var(--u));
+    background:
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px),
+      linear-gradient(90deg, var(--lanyard-blue-1) 0%, var(--lanyard-blue-2) 20%, var(--lanyard-blue-3) 50%, var(--lanyard-blue-2) 80%, var(--lanyard-blue-1) 100%);
+    box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.16), inset -3px 0 0 rgba(0, 0, 0, 0.2), 3px 6px 10px rgba(15, 23, 42, 0.25);
+  }
+  .lanyard-ribbon::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(4 * var(--u));
+    background:
+      repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.45) 0 4px, transparent 4px 8px) left / 1px 100% no-repeat,
+      repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.45) 0 4px, transparent 4px 8px) right / 1px 100% no-repeat;
+  }
+  .lanyard-grommet {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--lanyard-extra) + 16 * var(--u));
+    width: calc(14 * var(--u));
+    height: calc(14 * var(--u));
+    margin-left: calc(-7 * var(--u));
+    border-radius: 50%;
+    background: var(--lanyard-hole-bg);
+    border: calc(2.5 * var(--u)) solid #d7dce2;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .lanyard-clasp {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--lanyard-extra) + 86 * var(--u));
+    width: calc(60 * var(--u));
+    height: calc(120 * var(--u));
+    transform: translateX(-50%);
+    z-index: 3;
+    overflow: visible;
+    filter: drop-shadow(2px 3px 2px rgba(15, 23, 42, 0.3));
+  }
+
+  .lanyard-card {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--lanyard-extra) + 186 * var(--u));
+    width: calc(200 * var(--u));
+    height: calc(284 * var(--u));
+    margin-left: calc(-100 * var(--u));
+    border-radius: calc(14 * var(--u));
+    overflow: hidden;
+    border: 1px solid var(--lanyard-edge);
+    box-shadow: var(--lanyard-shadow), inset 0 1px 0 var(--lanyard-rim), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    transform-origin: 50% 0;
+  }
+  /* laminated plastic: a diagonal sheen over the whole card */
+  .lanyard-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 20%, var(--lanyard-gloss) 38%, transparent 52%, transparent 78%, rgba(255, 255, 255, 0.12) 92%);
+    background-size: 250% 100%;
+    background-position: 0% 0;
+    mix-blend-mode: soft-light;
+    transition: background-position 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  /* fine print grain, same noise as the site background */
+  .lanyard-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: var(--lanyard-grain);
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+  html.dark .lanyard-card::after { mix-blend-mode: overlay; }
+
+  /* round punched hole the clasp goes through */
+  .lanyard-hole {
+    position: absolute;
+    left: 50%;
+    top: calc(6 * var(--u));
+    width: calc(12 * var(--u));
+    height: calc(12 * var(--u));
+    margin-left: calc(-6 * var(--u));
+    border-radius: 50%;
+    background: var(--lanyard-hole-bg);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.6);
+    z-index: 4;
+  }
+
+  .lanyard-card--back {
+    z-index: 1;
+    background: var(--lanyard-back-bg);
+    transform: translateX(var(--lanyard-back-x, calc(-58 * var(--u)))) translateY(calc(2 * var(--u))) rotate(15deg);
+    /* a touch of depth of field: the back card sits slightly out of focus */
+    filter: blur(var(--lanyard-back-blur)) saturate(0.95);
+  }
+  /* lower-left corner: the part of the back card that stays visible */
+  .lanyard-logo {
+    position: absolute;
+    left: calc(8 * var(--u));
+    bottom: calc(14 * var(--u));
+    width: calc(62 * var(--u));
+    height: calc(50 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  /* the logo keeps its own colours and proportions */
+  .lanyard-logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+
+  /* transparent card body: under the frosted corner you can see the back card */
+  .lanyard-card--front { z-index: 2; background: transparent; }
+  .lanyard-photo {
+    position: absolute;
+    inset: 0;
+    background: var(--lanyard-photo-bg);
+    /* fades out towards the bottom: no hard edge behind the translucent panel,
+       and the lower card stays see-through */
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 84%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 84%, rgba(0, 0, 0, 0) 100%);
+  }
+  .lanyard-portrait {
+    position: absolute;
+    left: 50%;
+    bottom: calc(26% - 6 * var(--u)); /* the bust slides under the frosted panel */
+    width: calc(182 * var(--u));
+    height: calc(182 * var(--u));
+    margin-left: calc(-91 * var(--u));
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+
+  /* Bottom panel: brand blue whose top edge curves down on the right, fading
+     into frosted glass in the lower-right corner (the back card shows through) */
+  .lanyard-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 38%;
+    border-top-left-radius: calc(12 * var(--u));
+    border-top-right-radius: 48% 46%;
+    padding: calc(12 * var(--u)) calc(14 * var(--u)) calc(12 * var(--u));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* frosted glow in the lower-right corner, over a slightly see-through blue
+       (the back card shows faintly through its left half) */
+    background:
+      radial-gradient(115% 95% at 100% 100%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.22) 38%, rgba(255, 255, 255, 0) 62%),
+      linear-gradient(90deg, rgba(47, 84, 235, 0.88) 0%, rgba(47, 84, 235, 0.86) 58%, rgba(47, 84, 235, 0.5) 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  html.dark .lanyard-band {
+    background:
+      radial-gradient(115% 95% at 100% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0) 62%),
+      linear-gradient(90deg, rgba(47, 84, 235, 0.88) 0%, rgba(47, 84, 235, 0.85) 58%, rgba(47, 84, 235, 0.45) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .lanyard-name {
+    margin: 0;
+    /* the full name always stays on one line; its size follows the card */
+    white-space: nowrap;
+    font-size: calc(19 * var(--u));
+    line-height: 1.15;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+  }
+  .lanyard-role {
+    margin: 0;
+    max-width: 70%;
+    font-size: 0.6875rem;
+    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  /* Narrow screens: smaller badge, smaller motion, centred under the intro */
+  @media (max-width: 1023px) {
+    /* keep the tilted back card fully on screen: smaller offset, badge nudged right */
+    .lanyard { --u: 0.05625rem; --lanyard-drop: 2.25rem; --lanyard-amp: 4deg; --lanyard-shift: calc(16 * var(--u)); --lanyard-back-x: calc(-30 * var(--u)); }
+  }
+  @media (max-width: 360px) {
+    .lanyard { --u: 0.05rem; --lanyard-back-x: calc(-18 * var(--u)); }
+  }
+  /* Small laptops: less room on the right, so a slightly smaller swing */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .lanyard { --lanyard-amp: 5deg; }
+  }
+
+  /* Motion only when the visitor has not asked to reduce it */
+  @media (prefers-reduced-motion: no-preference) {
+    .lanyard-swing { animation: lanyard-drop 2.8s both; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+    .lanyard-card { pointer-events: auto; }
+    .lanyard:has(.lanyard-card:hover) .lanyard-sway { animation: lanyard-sway 1.4s ease-in-out; }
+    .lanyard:has(.lanyard-card:hover) .lanyard-card::before { background-position: 100% 0; }
+  }
+
+  /* Released slightly tilted, falls, the strap catches (small bounce),
+     then a damped pendulum: four swings of decreasing amplitude. */
+  /* Released slightly tilted, falls, the strap catches (small bounce),
+     then a damped pendulum: four swings of decreasing amplitude.
+     The wide swings go to the right (negative angles, free space); towards
+     the text column the tilt stays around 3deg so the cards never reach it. */
+  @keyframes lanyard-drop {
+    0%   { transform: translateY(calc(var(--lanyard-drop) * -1)) rotate(calc(var(--lanyard-amp) * 0.4)); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45); }
+    16%  { transform: translateY(calc(var(--u) * 6)) rotate(calc(var(--lanyard-amp) * 0.25)); animation-timing-function: ease-out; }
+    22%  { transform: translateY(0) rotate(calc(var(--lanyard-amp) * -0.2)); animation-timing-function: ease-in-out; }
+    36%  { transform: translateY(0) rotate(calc(var(--lanyard-amp) * -1)); animation-timing-function: ease-in-out; }
+    52%  { transform: translateY(0) rotate(calc(var(--lanyard-amp) * 0.45)); animation-timing-function: ease-in-out; }
+    66%  { transform: translateY(0) rotate(calc(var(--lanyard-amp) * -0.4)); animation-timing-function: ease-in-out; }
+    79%  { transform: translateY(0) rotate(calc(var(--lanyard-amp) * 0.2)); animation-timing-function: ease-in-out; }
+    90%  { transform: translateY(0) rotate(calc(var(--lanyard-amp) * -0.07)); animation-timing-function: ease-in-out; }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+  @keyframes lanyard-sway {
+    0%   { transform: rotate(0deg); }
+    30%  { transform: rotate(2deg); }
+    65%  { transform: rotate(-1.2deg); }
+    100% { transform: rotate(0deg); }
+  }
+</style>
+<script defer src="{{ "js/lanyard-scroll.js" | relURL }}"></script>

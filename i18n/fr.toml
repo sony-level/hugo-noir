@@ -57,3 +57,172 @@ other = "Jetez un œil à mon"
 
 [glossaryToggle]
 other = "Mode glossaire"
+
+# Accueil du portfolio et sections partagées
+[siteDescription]
+other = "Level Sony M., apprenti ingénieur logiciel à l’INSEE. Migration vers Kubernetes, application mobile open source Studysen, projets CI/CD et GitOps."
+
+[homeTitle]
+other = "Level Sony M. - Apprenti ingénieur logiciel à l’INSEE"
+
+[openCV]
+other = "Voir le CV"
+
+[openCVLabel]
+other = "Voir le CV (PDF, s’ouvre dans un nouvel onglet)"
+
+[seeSelectedProjects]
+other = "Projets sélectionnés"
+
+[openGitHub]
+other = "GitHub"
+
+[selectedProjectsTitle]
+other = "Projets sélectionnés"
+
+[otherProjectsTitle]
+other = "Autres projets"
+
+[allProjects]
+other = "Tous les projets"
+
+[problemLabel]
+other = "Problème"
+
+[roleLabel]
+other = "Mon rôle"
+
+[contributionLabel]
+other = "Ma contribution"
+
+[decisionLabel]
+other = "Décision technique"
+
+[resultLabel]
+other = "Résultat"
+
+[proofLabel]
+other = "Preuves"
+
+[pipelineLabel]
+other = "Chaîne de livraison"
+
+[caseStudy]
+other = "Lire l’étude de cas"
+
+[contextLabel]
+other = "Contexte"
+
+
+[communityTitle]
+other = "Communauté et responsabilités"
+
+[articlesTitle]
+other = "Articles"
+
+[allArticles]
+other = "Tous les articles"
+
+[contactTitle]
+other = "Contact"
+
+[contactText]
+other = "Ouvert aux échanges sur l’ingénierie logicielle, Kubernetes et les projets mobiles."
+
+[contactPage]
+other = "Page contact"
+
+[currentRole]
+other = "Actuel"
+
+[opensNewTab]
+other = "s’ouvre dans un nouvel onglet"
+
+[languageLabel]
+other = "Changer de langue"
+
+[themeToggle]
+other = "Basculer le mode sombre"
+
+# Project and experience detail pages
+[backToExperience]
+other = "Retour à l’expérience"
+
+[backToProjects]
+other = "Retour aux projets"
+
+[challenges]
+other = "Défis"
+
+[comments]
+other = "Commentaires"
+
+[commentsRequireJS]
+other = "Les commentaires nécessitent JavaScript et un compte GitHub."
+
+[downloadApp]
+other = "Télécharger l’application"
+
+[downloadOn]
+other = "Télécharger dans l’"
+
+[getItOn]
+other = "DISPONIBLE SUR"
+
+[ghLoginDescShort]
+other = "Pour commenter via GitHub Discussions"
+
+[ghLoginTitle]
+other = "Connectez-vous avec GitHub"
+
+[how]
+other = "Comment"
+
+[human]
+other = "Humain"
+
+[insights]
+other = "Autres"
+
+[missions]
+other = "Missions"
+
+[nextProject]
+other = "Projet suivant"
+
+[overview]
+other = "Vue d’ensemble"
+
+[prevProject]
+other = "Projet précédent"
+
+[readArticle]
+other = "Article"
+
+[responsibilities]
+other = "Responsabilités"
+
+[share]
+other = "Partager"
+
+[tableOfContents]
+other = "Table des matières"
+
+[technical]
+other = "Technique"
+
+[techUsed]
+other = "Technologies et outils"
+
+[videoNotSupported]
+other = "Votre navigateur ne prend pas en charge les vidéos HTML5."
+
+[visitSite]
+other = "Visiter"
+
+[what]
+other = "Quoi"
+
+[why]
+other = "Pourquoi"
+

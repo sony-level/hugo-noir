@@ -1,101 +1,118 @@
 {{ define "main" }}
-<head>
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-</head>
-<div class="w-full md:w-4/5 lg:w-3/5 mx-auto px-14 py-12">
-    <!-- Hero Section -->
-    {{ $authorData := index site.Data .Language.Lang "author" }}
+{{ partial "portfolio-styles.html" . }}
+{{ $lang := .Language.Lang }}
+<div class="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 py-12">
+    {{ $authorData := index site.Data $lang "author" }}
     {{ $author := cond (ne $authorData nil) $authorData.author site.Params }}
-    
+
+    <!-- Hero: role, value proposition, three actions -->
     {{ with $author }}
-    <section class="mb-16">
-        <div class="max-w-3xl ml-0 relative">
-            <div class="text-left">
-                <h1 class="text-4xl font-bold mb-2 text-text-primary-light dark:text-text-primary-dark">{{ .name }}</h1>
-                <p class="text-gray-400 mb-3 flex items-center text-xl">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400" width="24" height="24" viewBox="-7 -2 24 24"><path fill="currentColor" d="M4 9.9A5.002 5.002 0 0 1 5 0a5 5 0 0 1 1 9.9V19a1 1 0 0 1-2 0V9.9zM5 8a3 3 0 1 0 0-6a3 3 0 0 0 0 6z"/></svg>
-                    {{ .location }}
-                </p>
-                <p class="text-xl mb-6 text-text-primary-light dark:text-text-primary-dark">{{ .description }}</p>
-            </div>
-            <!-- Social Icons -->
-            <div class="mt-8 md:mt-0 flex flex-wrap justify-center gap-3 md:absolute md:top-4 md:right-4 md:flex-nowrap md:justify-end">
-                {{ with .email }}
-                <a href="mailto:{{ . }}" class="social-icon" style="--brand-color:#EA4335" title="Email">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </a>
-                {{ end }}
-                {{ with .github }}
-                <a href="{{ . }}" class="social-icon" style="--brand-color:#fff" target="_blank" rel="noopener noreferrer" title="GitHub">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385c.6.105.825-.255.825-.57c0-.285-.015-1.23-.015-2.235c-3.015.555-3.795-.735-4.035-1.41c-.135-.345-.72-1.41-1.23-1.695c-.42-.225-1.02-.78-.015-.795c.945-.015 1.62.87 1.845 1.23c1.08 1.815 2.805 1.305 3.495.99c.105-.78.42-1.305.765-1.605c-2.67-.3-5.46-1.335-5.46-5.925c0-1.305.465-2.385 1.23-3.225c-.12-.3-.54-1.53.12-3.18c0 0 1.005-.315 3.3 1.23c.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23c.66 1.65.24 2.88.12 3.18c.765.84 1.23 1.905 1.23 3.225c0 4.605-2.805 5.625-5.475 5.925c.435.375.81 1.095.81 2.22c0 1.605-.015 2.895-.015 3.3c0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                </a>
-                {{ end }}
-                {{ with .linkedin }}
-                <a href="{{ . }}" class="social-icon" style="--brand-color:#0A66C2" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M20.47 2H3.53a1.45 1.45 0 0 0-1.47 1.43v17.14A1.45 1.45 0 0 0 3.53 22h16.94a1.45 1.45 0 0 0 1.47-1.43V3.43A1.45 1.45 0 0 0 20.47 2ZM8.09 18.74h-3v-9h3ZM6.59 8.48a1.56 1.56 0 1 1 0-3.12a1.57 1.57 0 1 1 0 3.12Zm12.32 10.26h-3v-4.83c0-1.21-.43-2-1.52-2A1.65 1.65 0 0 0 12.85 13a2 2 0 0 0-.1.73v5h-3v-9h3V11a3 3 0 0 1 2.71-1.5c2 0 3.45 1.29 3.45 4.06Z"/></svg>
-                </a>
-                {{ end }}
-                {{ with .twitter }}
-                <a href="{{ . }}" class="social-icon" style="--brand-color:#fff" target="_blank" rel="noopener noreferrer" title="X / Twitter">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </a>
-                {{ end }}
-                {{ with .discord }}
-                <button type="button" onclick="copyToClipboard('{{ . }}')" class="social-icon" style="--brand-color:#5865F2" title="Discord" aria-label="Copy Discord username">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M19.888 7.335a5.134 5.134 0 0 0-2.893-2.418a9.144 9.144 0 0 0-2.275-.508a9.963 9.963 0 0 0-.508 1.038a15.039 15.039 0 0 0-4.56 0a11.372 11.372 0 0 0-.519-1.038c-.752.082-1.493.249-2.208.497a5.123 5.123 0 0 0-2.904 2.44a16.176 16.176 0 0 0-1.91 9.717a16.562 16.562 0 0 0 4.98 2.528a4.339 4.339 0 0 0 1.104-1.777c-.54-.202-1.06-.45-1.557-.74c-.089-.122.254-.32.364-.354a11.826 11.826 0 0 0 10.037 0c.1 0 .453.232.364.354c-.441.342-1.424.585-1.59.828a7.4 7.4 0 0 0 1.105 1.69a16.628 16.628 0 0 0 4.99-2.53a16.232 16.232 0 0 0-2.02-9.727M8.669 14.7a1.943 1.943 0 0 1-1.92-1.955a1.943 1.943 0 0 1 1.92-1.91a1.942 1.942 0 0 1 1.933 1.965a1.943 1.943 0 0 1-1.933 1.9m6.625 0a1.943 1.943 0 0 1-1.932-1.944a1.932 1.932 0 1 1 3.865.034a1.932 1.932 0 0 1-1.933 1.899z"/></svg>
-                </button>
-                {{ end }}
-                {{ with .instagram }}
-                <a href="{{ . }}" class="social-icon" style="--brand-color:#E4405F" target="_blank" rel="noopener noreferrer" title="Instagram">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                </a>
-                {{ end }}
-                {{ with .youtube }}
-                <a href="{{ . }}" class="social-icon" style="--brand-color:#FF0000" target="_blank" rel="noopener noreferrer" title="YouTube">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                </a>
-                {{ end }}
-                {{ with .twitch }}
-                <a href="{{ . }}" class="social-icon" style="--brand-color:#9146FF" target="_blank" rel="noopener noreferrer" title="Twitch">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
-                </a>
-                {{ end }}
-                {{ with .mastodon }}
-                <a href="{{ . }}" class="social-icon" style="--brand-color:#6364FF" target="_blank" rel="me noopener noreferrer" title="Mastodon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.661 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.237 2.777 4.098 4.96 4.857 2.336.792 4.849.923 7.256.38.265-.061.527-.132.786-.213.585-.184 1.27-.39 1.774-.753a.057.057 0 0 0 .023-.043v-1.809a.052.052 0 0 0-.02-.041.053.053 0 0 0-.046-.01 20.282 20.282 0 0 1-4.709.545c-2.73 0-3.463-1.284-3.674-1.818a5.593 5.593 0 0 1-.319-1.433.053.053 0 0 1 .066-.054 19.648 19.648 0 0 0 4.581.536c.394 0 .787 0 1.183-.012 2.156-.065 4.418-.286 5.29-2.048.289-.584.55-1.196.55-2.59 0 0 .043-1.717-.343-4.395zm-3.815 5.424h-2.589v-5.04c0-1.062-.447-1.603-1.342-1.603-.99 0-1.486.64-1.486 1.902v2.752h-2.574V6.997c0-1.262-.497-1.902-1.487-1.902-.895 0-1.342.541-1.342 1.602v5.04H6.044V6.71c0-1.062.27-1.906.811-2.532.558-.627 1.29-.948 2.196-.948 1.048 0 1.842.403 2.37 1.207l.51.856.51-.856c.529-.804 1.322-1.207 2.37-1.207.905 0 1.638.321 2.196.948.54.626.81 1.47.81 2.532z"/></svg>
-                </a>
-                {{ end }}
-                {{ with .reddit }}
-                <a href="{{ . }}" class="social-icon" style="--brand-color:#FF4500" target="_blank" rel="noopener noreferrer" title="Reddit">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm6.066 13.98c.034.194.052.39.052.59 0 3.025-3.525 5.48-7.87 5.48-4.346 0-7.87-2.455-7.87-5.48 0-.2.018-.396.052-.59A1.773 1.773 0 0 1 1.5 12.25a1.75 1.75 0 0 1 3.015-1.208c1.268-.876 2.99-1.435 4.93-1.503l.954-4.33a.293.293 0 0 1 .35-.227l3.08.656a1.25 1.25 0 1 1-.14.653l-2.755-.588-.85 3.85c1.905.08 3.592.64 4.833 1.503A1.75 1.75 0 0 1 18 12.25c0 .643-.348 1.204-.866 1.508l-.068.222zM9.25 13a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm5.5 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm-5.42 3.606c-.11-.11-.11-.287 0-.396a.281.281 0 0 1 .397 0c.725.726 2.07.767 2.273.767.203 0 1.548-.04 2.273-.767a.281.281 0 0 1 .397 0c.11.11.11.287 0 .396-.86.86-2.524.955-2.67.955-.146 0-1.81-.095-2.67-.955z"/></svg>
-                </a>
-                {{ end }}
-                {{ with .stackoverflow }}
-                <a href="{{ . }}" class="social-icon" style="--brand-color:#F58025" target="_blank" rel="noopener noreferrer" title="Stack Overflow">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.725 0l-1.72 1.277 6.39 8.588 1.716-1.277L15.725 0zm-3.94 3.418l-1.369 1.644 8.225 6.85 1.369-1.644-8.225-6.85zm-3.15 4.465l-.905 1.94 9.702 4.517.904-1.94-9.701-4.517zm-1.85 4.86l-.44 2.093 10.473 2.201.44-2.092-10.473-2.203zM1.89 15.47V24h19.19v-8.53h-2.133v6.397H4.021v-6.396H1.89zm4.265 2.133v2.13h10.66v-2.13H6.154z"/></svg>
-                </a>
-                {{ end }}
-                {{ with .bluesky }}
-                <a href="{{ . }}" class="social-icon" style="--brand-color:#0085FF" target="_blank" rel="noopener noreferrer" title="Bluesky">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.785 2.627 3.62 3.494 6.208 3.16-.884.145-3.472.724-3.472 2.95 0 4.014 5.88 3.893 7.16 1.524.681-1.267.682-2.948 0-5.054a4.675 4.675 0 0 1-.062-.195c1.092 3.482 3.275 5.618 6.182 5.618 4.543 0 5.36-4.424 5.36-4.424s-.795 1.658-3.192 1.658c-1.584 0-2.907-1.845-3.548-3.59-.317-.867-.48-1.793-.48-2.55 0-.758.163-1.684.48-2.551.641-1.745 1.964-3.59 3.548-3.59C21.205 3.203 22 4.86 22 4.86s-.817-4.424-5.36-4.424c-2.907 0-5.09 2.136-6.182 5.618a4.675 4.675 0 0 1 .062-.195c.682-2.106.681-3.787 0-5.054C9.24.437 3.36.316 3.36 4.33c0 2.226 2.588 2.805 3.472 2.95-2.588-.334-5.423.533-6.208 3.16C.378 11.27 0 16.23 0 16.92c0 .688.139 1.86.902 2.203.659.299 1.664.621 4.3-1.24C7.954 15.942 10.913 12.003 12 9.89"/></svg>
-                </a>
-                {{ end }}
-                {{ with .rootme }}
-                <a href="{{ . }}" class="social-icon" style="--brand-color:#000" target="_blank" rel="noopener noreferrer" title="RootMe">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 2.18l8 4v8.82c0 4.46-3.08 8.63-8 9.82-4.92-1.19-8-5.36-8-9.82V8.18l8-4zm0 2.82c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm0 1.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5zm0 5.5c-2.33 0-7 1.17-7 3.5V18h14v-1.5c0-2.33-4.67-3.5-7-3.5zm0 1.5c2.5 0 5.5 1.25 5.5 2v.5h-11v-.5c0-.75 3-2 5.5-2z"/></svg>
-                </a>
-                {{ end }}
-                <a href="{{ "index.xml" | absLangURL }}" class="social-icon" style="--brand-color:#FFA500" target="_blank" rel="noopener noreferrer" title="RSS Feed">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-                </a>
-            </div>
+    <section class="pf-section pf-hero" aria-labelledby="hero-title">
+        <div class="pf-hero-text">
+        <p class="pf-eyebrow">{{ .name }}</p>
+        <h1 id="hero-title" class="pf-hero-title">{{ .headline | default .description }}</h1>
+        {{ with .location }}
+        <p class="pf-location">
+            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="-7 -2 24 24"><path fill="currentColor" d="M4 9.9A5.002 5.002 0 0 1 5 0a5 5 0 0 1 1 9.9V19a1 1 0 0 1-2 0V9.9zM5 8a3 3 0 1 0 0-6a3 3 0 0 0 0 6z"/></svg>
+            {{ . }}
+        </p>
+        {{ end }}
+        {{ if .headline }}<p class="pf-lead">{{ .description }}</p>{{ end }}
+        <div class="pf-actions">
+            {{ with .cv }}
+            <a class="pf-btn pf-btn-primary" href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ T "openCVLabel" }}">
+                <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+                {{ T "openCV" }}
+            </a>
+            {{ end }}
+            <a class="pf-btn pf-btn-secondary" href="#selected-projects">{{ T "seeSelectedProjects" }}</a>
+            {{ with .github }}
+            <a class="pf-btn pf-btn-secondary" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385c.6.105.825-.255.825-.57c0-.285-.015-1.23-.015-2.235c-3.015.555-3.795-.735-4.035-1.41c-.135-.345-.72-1.41-1.23-1.695c-.42-.225-1.02-.78-.015-.795c.945-.015 1.62.87 1.845 1.23c1.08 1.815 2.805 1.305 3.495.99c.105-.78.42-1.305.765-1.605c-2.67-.3-5.46-1.335-5.46-5.925c0-1.305.465-2.385 1.23-3.225c-.12-.3-.54-1.53.12-3.18c0 0 1.005-.315 3.3 1.23c.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23c.66 1.65.24 2.88.12 3.18c.765.84 1.23 1.905 1.23 3.225c0 4.605-2.805 5.625-5.475 5.925c.435.375.81 1.095.81 2.22c0 1.605-.015 2.895-.015 3.3c0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                {{ T "openGitHub" }}<span class="sr-only"> ({{ T "opensNewTab" }})</span>
+            </a>
+            {{ end }}
         </div>
+        <!-- Social links -->
+        <div class="flex flex-wrap gap-1 mt-6 -ml-2">
+            {{ with .email }}
+            <a href="mailto:{{ . }}" class="social-icon" style="--brand-color:#EA4335" title="Email" aria-label="Email">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+            {{ end }}
+            {{ with .github }}
+            <a href="{{ . }}" class="social-icon" style="--brand-color:#fff" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385c.6.105.825-.255.825-.57c0-.285-.015-1.23-.015-2.235c-3.015.555-3.795-.735-4.035-1.41c-.135-.345-.72-1.41-1.23-1.695c-.42-.225-1.02-.78-.015-.795c.945-.015 1.62.87 1.845 1.23c1.08 1.815 2.805 1.305 3.495.99c.105-.78.42-1.305.765-1.605c-2.67-.3-5.46-1.335-5.46-5.925c0-1.305.465-2.385 1.23-3.225c-.12-.3-.54-1.53.12-3.18c0 0 1.005-.315 3.3 1.23c.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23c.66 1.65.24 2.88.12 3.18c.765.84 1.23 1.905 1.23 3.225c0 4.605-2.805 5.625-5.475 5.925c.435.375.81 1.095.81 2.22c0 1.605-.015 2.895-.015 3.3c0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            {{ end }}
+            {{ with .linkedin }}
+            <a href="{{ . }}" class="social-icon" style="--brand-color:#0A66C2" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M20.47 2H3.53a1.45 1.45 0 0 0-1.47 1.43v17.14A1.45 1.45 0 0 0 3.53 22h16.94a1.45 1.45 0 0 0 1.47-1.43V3.43A1.45 1.45 0 0 0 20.47 2ZM8.09 18.74h-3v-9h3ZM6.59 8.48a1.56 1.56 0 1 1 0-3.12a1.57 1.57 0 1 1 0 3.12Zm12.32 10.26h-3v-4.83c0-1.21-.43-2-1.52-2A1.65 1.65 0 0 0 12.85 13a2 2 0 0 0-.1.73v5h-3v-9h3V11a3 3 0 0 1 2.71-1.5c2 0 3.45 1.29 3.45 4.06Z"/></svg>
+            </a>
+            {{ end }}
+            {{ with .twitter }}
+            <a href="{{ . }}" class="social-icon" style="--brand-color:#fff" target="_blank" rel="noopener noreferrer" title="X / Twitter" aria-label="X / Twitter">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            {{ end }}
+            {{ with .discord }}
+            <button type="button" onclick="copyToClipboard('{{ . }}')" class="social-icon" style="--brand-color:#5865F2" title="Discord" aria-label="Copy Discord username">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M19.888 7.335a5.134 5.134 0 0 0-2.893-2.418a9.144 9.144 0 0 0-2.275-.508a9.963 9.963 0 0 0-.508 1.038a15.039 15.039 0 0 0-4.56 0a11.372 11.372 0 0 0-.519-1.038c-.752.082-1.493.249-2.208.497a5.123 5.123 0 0 0-2.904 2.44a16.176 16.176 0 0 0-1.91 9.717a16.562 16.562 0 0 0 4.98 2.528a4.339 4.339 0 0 0 1.104-1.777c-.54-.202-1.06-.45-1.557-.74c-.089-.122.254-.32.364-.354a11.826 11.826 0 0 0 10.037 0c.1 0 .453.232.364.354c-.441.342-1.424.585-1.59.828a7.4 7.4 0 0 0 1.105 1.69a16.628 16.628 0 0 0 4.99-2.53a16.232 16.232 0 0 0-2.02-9.727M8.669 14.7a1.943 1.943 0 0 1-1.92-1.955a1.943 1.943 0 0 1 1.92-1.91a1.942 1.942 0 0 1 1.933 1.965a1.943 1.943 0 0 1-1.933 1.9m6.625 0a1.943 1.943 0 0 1-1.932-1.944a1.932 1.932 0 1 1 3.865.034a1.932 1.932 0 0 1-1.933 1.899z"/></svg>
+            </button>
+            {{ end }}
+            {{ with .instagram }}
+            <a href="{{ . }}" class="social-icon" style="--brand-color:#E4405F" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            {{ end }}
+            {{ with .youtube }}
+            <a href="{{ . }}" class="social-icon" style="--brand-color:#FF0000" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            {{ end }}
+            {{ with .twitch }}
+            <a href="{{ . }}" class="social-icon" style="--brand-color:#9146FF" target="_blank" rel="noopener noreferrer" title="Twitch" aria-label="Twitch">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+            </a>
+            {{ end }}
+            {{ with .mastodon }}
+            <a href="{{ . }}" class="social-icon" style="--brand-color:#6364FF" target="_blank" rel="me noopener noreferrer" title="Mastodon" aria-label="Mastodon">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.661 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.237 2.777 4.098 4.96 4.857 2.336.792 4.849.923 7.256.38.265-.061.527-.132.786-.213.585-.184 1.27-.39 1.774-.753a.057.057 0 0 0 .023-.043v-1.809a.052.052 0 0 0-.02-.041.053.053 0 0 0-.046-.01 20.282 20.282 0 0 1-4.709.545c-2.73 0-3.463-1.284-3.674-1.818a5.593 5.593 0 0 1-.319-1.433.053.053 0 0 1 .066-.054 19.648 19.648 0 0 0 4.581.536c.394 0 .787 0 1.183-.012 2.156-.065 4.418-.286 5.29-2.048.289-.584.55-1.196.55-2.59 0 0 .043-1.717-.343-4.395zm-3.815 5.424h-2.589v-5.04c0-1.062-.447-1.603-1.342-1.603-.99 0-1.486.64-1.486 1.902v2.752h-2.574V6.997c0-1.262-.497-1.902-1.487-1.902-.895 0-1.342.541-1.342 1.602v5.04H6.044V6.71c0-1.062.27-1.906.811-2.532.558-.627 1.29-.948 2.196-.948 1.048 0 1.842.403 2.37 1.207l.51.856.51-.856c.529-.804 1.322-1.207 2.37-1.207.905 0 1.638.321 2.196.948.54.626.81 1.47.81 2.532z"/></svg>
+            </a>
+            {{ end }}
+            {{ with .reddit }}
+            <a href="{{ . }}" class="social-icon" style="--brand-color:#FF4500" target="_blank" rel="noopener noreferrer" title="Reddit" aria-label="Reddit">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm6.066 13.98c.034.194.052.39.052.59 0 3.025-3.525 5.48-7.87 5.48-4.346 0-7.87-2.455-7.87-5.48 0-.2.018-.396.052-.59A1.773 1.773 0 0 1 1.5 12.25a1.75 1.75 0 0 1 3.015-1.208c1.268-.876 2.99-1.435 4.93-1.503l.954-4.33a.293.293 0 0 1 .35-.227l3.08.656a1.25 1.25 0 1 1-.14.653l-2.755-.588-.85 3.85c1.905.08 3.592.64 4.833 1.503A1.75 1.75 0 0 1 18 12.25c0 .643-.348 1.204-.866 1.508l-.068.222zM9.25 13a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm5.5 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm-5.42 3.606c-.11-.11-.11-.287 0-.396a.281.281 0 0 1 .397 0c.725.726 2.07.767 2.273.767.203 0 1.548-.04 2.273-.767a.281.281 0 0 1 .397 0c.11.11.11.287 0 .396-.86.86-2.524.955-2.67.955-.146 0-1.81-.095-2.67-.955z"/></svg>
+            </a>
+            {{ end }}
+            {{ with .stackoverflow }}
+            <a href="{{ . }}" class="social-icon" style="--brand-color:#F58025" target="_blank" rel="noopener noreferrer" title="Stack Overflow" aria-label="Stack Overflow">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.725 0l-1.72 1.277 6.39 8.588 1.716-1.277L15.725 0zm-3.94 3.418l-1.369 1.644 8.225 6.85 1.369-1.644-8.225-6.85zm-3.15 4.465l-.905 1.94 9.702 4.517.904-1.94-9.701-4.517zm-1.85 4.86l-.44 2.093 10.473 2.201.44-2.092-10.473-2.203zM1.89 15.47V24h19.19v-8.53h-2.133v6.397H4.021v-6.396H1.89zm4.265 2.133v2.13h10.66v-2.13H6.154z"/></svg>
+            </a>
+            {{ end }}
+            {{ with .bluesky }}
+            <a href="{{ . }}" class="social-icon" style="--brand-color:#0085FF" target="_blank" rel="noopener noreferrer" title="Bluesky" aria-label="Bluesky">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.785 2.627 3.62 3.494 6.208 3.16-.884.145-3.472.724-3.472 2.95 0 4.014 5.88 3.893 7.16 1.524.681-1.267.682-2.948 0-5.054a4.675 4.675 0 0 1-.062-.195c1.092 3.482 3.275 5.618 6.182 5.618 4.543 0 5.36-4.424 5.36-4.424s-.795 1.658-3.192 1.658c-1.584 0-2.907-1.845-3.548-3.59-.317-.867-.48-1.793-.48-2.55 0-.758.163-1.684.48-2.551.641-1.745 1.964-3.59 3.548-3.59C21.205 3.203 22 4.86 22 4.86s-.817-4.424-5.36-4.424c-2.907 0-5.09 2.136-6.182 5.618a4.675 4.675 0 0 1 .062-.195c.682-2.106.681-3.787 0-5.054C9.24.437 3.36.316 3.36 4.33c0 2.226 2.588 2.805 3.472 2.95-2.588-.334-5.423.533-6.208 3.16C.378 11.27 0 16.23 0 16.92c0 .688.139 1.86.902 2.203.659.299 1.664.621 4.3-1.24C7.954 15.942 10.913 12.003 12 9.89"/></svg>
+            </a>
+            {{ end }}
+            {{ with .rootme }}
+            <a href="{{ . }}" class="social-icon" style="--brand-color:#000" target="_blank" rel="noopener noreferrer" title="RootMe" aria-label="RootMe">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 2.18l8 4v8.82c0 4.46-3.08 8.63-8 9.82-4.92-1.19-8-5.36-8-9.82V8.18l8-4zm0 2.82c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm0 1.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5zm0 5.5c-2.33 0-7 1.17-7 3.5V18h14v-1.5c0-2.33-4.67-3.5-7-3.5zm0 1.5c2.5 0 5.5 1.25 5.5 2v.5h-11v-.5c0-.75 3-2 5.5-2z"/></svg>
+            </a>
+            {{ end }}
+            <a href="{{ "index.xml" | absLangURL }}" class="social-icon" style="--brand-color:#FFA500" target="_blank" rel="noopener noreferrer" title="RSS Feed" aria-label="RSS Feed">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+            </a>
+        </div>
+        </div>
+        {{ partial "lanyard-badge.html" . }}
+        <script defer src="{{ "js/home-reveal.js" | relURL }}"></script>
     </section>
     {{ else }}
     {{ warnf "Author data not found. Please check your site configuration." }}
     {{ end }}
 
-    <!-- Tech Stack -->
+        <!-- Tech Stack -->
     {{ with (index site.Data .Language.Lang "tech") }}
         <section class="mb-20">
             <h2 class="text-4xl font-bold mb-4">{{ T "whatIWorkWith" }}</h2>
@@ -159,247 +176,87 @@
         {{ warnf "No tech stack data found for language %q. Please define either data/%s/tech.(yaml|toml|json) or params.tech in config." .Language.Lang }}
     {{ end }}
 
-    <!-- Experience Section -->
-    {{ $experienceData := index site.Data .Language.Lang "experience" }}
-    {{ $experience := cond (ne $experienceData nil) $experienceData.experience site.Params.experience }}
-
-    {{ with $experience }}
-    <section>
-        <h2 class="text-4xl font-bold mb-5">{{ T "experienceTitle" }}</h2>
-        <div class="space-y-4 max-w-3xl mx-auto">
-            {{ range $index, $exp := . }}
-            <div class="relative pl-8 before:content-[''] before:absolute before:left-0 before:top-0 before:w-[2px] before:h-full before:bg-gray-700 before:rounded-full">
-                {{ if eq .company "Open Source Contributor" }}
-                <div class="absolute -left-1.5 top-0 w-3 h-3 bg-[#121212] border border-blue-400 rounded-full"></div>
-                {{ else }}
-                <div class="absolute -left-1.5 top-0 w-2 h-2 bg-gray-700 rounded-full"></div>
-                {{ end }}
-                <div class="text-gray-400 text-xl mb-1">
-                    {{ if .company_link }}
-                        <a href="{{ .company_link }}" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 font-medium hover:text-accent-light dark:hover:text-accent-dark transition-colors duration-200">
-                            {{ .company }}
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-70 group-hover:opacity-100 transition-opacity duration-200">
-                                <path d="M7 17l9.2-9.2M17 17V7H7"/>
-                            </svg>
-                        </a>
-                    {{ else }}
-                        {{ .company }}
-                    {{ end }}
-                </div>
-                <p class="text-2xl font-semibold">{{ .role }}</p>
-                <p class="text-gray-400 font-semibold">{{ .period }}</p>
-                <p class="text-gray-400 text-sm">{{ if .country }} {{ .country }}{{ end }}</p>
-                <p class="mt-2">{{ .description }}</p>
-            </div>
+    <!-- Selected projects -->
+    {{ $projectsData := index site.Data $lang "projects" }}
+    {{ with $projectsData }}
+    {{ $featured := .featured | default slice }}
+    <section id="selected-projects" class="pf-section" aria-labelledby="selected-projects-title">
+        <h2 id="selected-projects-title" class="pf-h2">{{ T "selectedProjectsTitle" }}</h2>
+        <div class="pf-featured">
+            {{ range $featured }}
+                {{ range where $projectsData.projects "slug" . }}{{ partial "featured-project.html" . }}{{ end }}
             {{ end }}
         </div>
-    </section>
-    {{ else }}
-    {{ warnf "No experience data found for language %q. Please define either data/%s/experience.(yaml|toml|json) or params.experience in config." .Language.Lang .Language.Lang }}
-    {{ end }}
 
-    <!-- Voluntary Section -->
-    {{ $voluntaryData := index site.Data .Language.Lang "voluntary" }}
-    {{ $voluntary := cond (ne $voluntaryData nil) $voluntaryData.voluntary site.Params.voluntary }}
-    
-    {{ with $voluntary }}
-    <section class="mt-20">
-        <h2 class="text-4xl font-bold mb-5">{{ T "voluntaryTitle" }}</h2>
-        <div class="space-y-4 max-w-3xl mx-auto">
-            {{ range $index, $vol := . }}
-            <div class="relative pl-8 before:content-[''] before:absolute before:left-0 before:top-0 before:w-[2px] before:h-full before:bg-gray-700 before:rounded-full">
-                <div class="absolute -left-1.5 top-0 w-2 h-2 bg-gray-700 rounded-full"></div>
-                
-                <div class="text-gray-400 text-xl mb-1">{{ .organization }}</div>
-                <p class="text-2xl font-semibold">{{ .role }}</p>
-                <p class="text-gray-400 font-semibold">{{ .period }}</p>
-                <p class="mt-2">{{ .description }}</p>
-            </div>
+        {{ with where .projects "slug" "not in" $featured }}
+        <h3 class="pf-h3-group">{{ T "otherProjectsTitle" }}</h3>
+        <ul class="pf-other">
+            {{ range . }}
+            <li data-reveal>
+                <a href="{{ printf "projects/%s/" .slug | absLangURL }}">
+                    <span class="pf-other-title">{{ .title }}</span>
+                    <span class="pf-other-desc">{{ .description }}</span>
+                </a>
+            </li>
             {{ end }}
+        </ul>
+        {{ end }}
+        <p class="mt-6"><a class="pf-link" href="{{ "projects/" | absLangURL }}">{{ T "allProjects" }} →</a></p>
+    </section>
+    {{ end }}
+
+    <!-- Experience -->
+    {{ $experienceData := index site.Data $lang "experience" }}
+    {{ with $experienceData.experience }}
+    <section id="experience" class="pf-section" aria-labelledby="experience-title">
+        <h2 id="experience-title" class="pf-h2">{{ T "experienceTitle" }}</h2>
+        <div class="pf-timeline">
+            {{ range . }}{{ partial "experience-entry.html" (dict "exp" . "headingLevel" 3) }}{{ end }}
         </div>
     </section>
     {{ end }}
 
-    <!-- Projects Section -->
-    {{ $projectsData := index site.Data .Language.Lang "projects" }}
-    {{ $projects := cond (ne $projectsData nil) $projectsData.projects site.Params.projects }}
-
-    {{ with $projects }}
-    <section class="mt-12 md:mt-20 mb-12 md:mb-20">
-        <h2 class="text-2xl md:text-4xl font-bold mb-6 md:mb-8">{{ T "projectsTitle" }}</h2>
-        
-        <!-- Projects Grid with Pagination -->
-        <div class="relative">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="projects-grid">
-                {{ range . }}
-                <a href="{{ printf "projects/%s/" .slug | absLangURL }}" class="project-card-item group hidden">
-                    <div class="relative overflow-hidden rounded-xl bg-bg-primary-light dark:bg-bg-secondary-dark border border-border-primary-light dark:border-border-primary-dark h-56 md:h-64">
-                        {{ if and .images (gt (len .images) 0) }}
-                        <img src="{{ index .images 0 }}" alt="{{ .title }}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
-                        {{ else }}
-                        <div class="w-full h-full bg-gradient-to-br from-gray-700 via-gray-800 to-gray-900 flex items-center justify-center"><svg class="w-12 h-12 text-gray-500/40" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg></div>
-                        {{ end }}
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 right-0 p-4 z-10">
-                            <h3 class="text-lg font-bold text-white mb-1 line-clamp-1">{{ .title }}</h3>
-                            <div class="flex flex-wrap gap-1 mb-1.5">
-                                {{ $techs := split .tech "," }}
-                                {{ range first 3 $techs }}
-                                <span class="px-1.5 py-0.5 bg-white/10 backdrop-blur-sm rounded-full text-[10px] font-medium text-gray-200">{{ . }}</span>
-                                {{ end }}
-                            </div>
-                            <p class="text-xs text-gray-300 line-clamp-2 mb-2">{{ .description }}</p>
-                            <div class="flex flex-wrap gap-1.5 translate-y-6 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                                {{ with .code }}
-                                <span onclick="event.preventDefault(); event.stopPropagation(); window.open('{{ . }}', '_blank');" class="px-2 py-1 bg-white/15 hover:bg-white/25 text-white text-[10px] font-semibold rounded-md flex items-center gap-1 backdrop-blur-sm border border-white/20 cursor-pointer">
-                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                                    Code
-                                </span>
-                                {{ end }}
-                                {{ with .demo }}
-                                <span onclick="event.preventDefault(); event.stopPropagation(); window.open('{{ . }}', '_blank');" class="px-2 py-1 bg-white/90 text-black text-[10px] font-semibold rounded-md flex items-center gap-1 cursor-pointer">Demo</span>
-                                {{ end }}
-                                {{ with .appstore }}
-                                <span onclick="event.preventDefault(); event.stopPropagation(); window.open('{{ . }}', '_blank');" class="px-2 py-1 bg-white/15 hover:bg-white/25 text-white text-[10px] font-semibold rounded-md flex items-center gap-1 backdrop-blur-sm border border-white/20 cursor-pointer">
-                                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                                    App Store
-                                </span>
-                                {{ end }}
-                                {{ with .playstore }}
-                                <span onclick="event.preventDefault(); event.stopPropagation(); window.open('{{ . }}', '_blank');" class="px-2 py-1 bg-white/15 hover:bg-white/25 text-white text-[10px] font-semibold rounded-md flex items-center gap-1 backdrop-blur-sm border border-white/20 cursor-pointer">
-                                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/></svg>
-                                    Play
-                                </span>
-                                {{ end }}
-                                {{ with .website }}
-                                <span onclick="event.preventDefault(); event.stopPropagation(); window.open('{{ . }}', '_blank');" class="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-semibold rounded-md flex items-center gap-1 cursor-pointer">
-                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                                    Site
-                                </span>
-                                {{ end }}
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                {{ end }}
-            </div>
-            
-            <!-- Dots + Arrow -->
-            <div class="flex items-center justify-center gap-4 mt-6">
-                <div class="flex gap-2" id="project-dots"></div>
-                <a href="{{ "projects/" | absLangURL }}" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-200 text-sm">
-                    {{ T "viewAllProjects" | default "All projects" }}
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </a>
-            </div>
-        </div>
+    <!-- Community & leadership (not jobs) -->
+    {{ with index site.Data $lang "community" }}
+    <section id="community" class="pf-section" aria-labelledby="community-title">
+        <h2 id="community-title" class="pf-h2">{{ T "communityTitle" }}</h2>
+        {{ partial "community-list.html" $ }}
     </section>
-    {{ else }}
-    {{ warnf "No project data found for language %q. Please define either data/%s/projects.(yaml|toml|json) or params.projects in config." .Language.Lang .Language.Lang }}
     {{ end }}
 
-    <!-- Honors & Certifications -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-20 mb-20 max-w-3xl mx-auto">
-        <!-- Honors Section -->
-        {{ $honorsData := index site.Data .Language.Lang "honors" }}
-        {{ $honors := cond (ne $honorsData nil) $honorsData.honors site.Params.honors }}
-        
-        {{ with $honors }}
-        <section>
-            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent-light dark:text-accent-dark"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-                {{ T "honorsTitle" }}
-            </h2>
-            <div class="space-y-6">
-                {{ range . }}
-                <div class="pl-4 border-l-2 border-gray-700 hover:border-accent-light dark:hover:border-accent-dark transition-colors duration-300">
-                    <h3 class="text-xl font-bold">{{ .title }}</h3>
-                    <p class="text-gray-400 text-sm mb-1">{{ .institution }}</p>
-                    <p class="text-gray-500 text-xs uppercase tracking-wider">{{ .date }}</p>
-                    {{ if .description }}
-                    <p class="text-gray-400 mt-2 text-sm">{{ .description }}</p>
-                    {{ end }}
-                </div>
-                {{ end }}
-            </div>
-        </section>
-        {{ end }}
-
-        <!-- Certifications Section -->
-        {{ $certificationsData := index site.Data .Language.Lang "certifications" }}
-        {{ $certifications := cond (ne $certificationsData nil) $certificationsData.certifications site.Params.certifications }}
-        
-        {{ with $certifications }}
-        <section>
-            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent-light dark:text-accent-dark"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                {{ T "certificationsTitle" }}
-            </h2>
-            <div class="space-y-6">
-                {{ range . }}
-                <div class="pl-4 border-l-2 border-gray-700 hover:border-accent-light dark:hover:border-accent-dark transition-colors duration-300">
-                    <h3 class="text-xl font-bold flex items-center gap-2">
-                        {{ .title }}
-                        {{ if .url }}
-                        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                        </a>
-                        {{ end }}
-                    </h3>
-                    {{ if .issuer }}
-                    <p class="text-gray-400 text-sm mb-1">{{ .issuer }}</p>
-                    {{ end }}
-                    <p class="text-gray-500 text-xs uppercase tracking-wider">{{ .date }}</p>
-                </div>
-                {{ end }}
-            </div>
-        </section>
-        {{ end }}
-    </div>
-
-    <!-- Blog Section -->
-    {{ $blogPages := where site.RegularPages "Section" "blogs" }}
-    {{ $blogPages = $blogPages.ByDate.Reverse }}
+    <!-- Articles -->
+    {{ $blogPages := (where site.RegularPages "Section" "blogs").ByDate.Reverse }}
     {{ if gt (len $blogPages) 0 }}
-    <section class="mt-20 mb-20">
-        <div class="flex justify-between items-center mb-8">
-            <h2 class="text-4xl font-bold">{{ T "blogsTitle" }}</h2>
-        </div>
-        <div class="space-y-8 max-w-3xl mx-auto">
+    <section id="articles" class="pf-section" aria-labelledby="articles-title">
+        <h2 id="articles-title" class="pf-h2">{{ T "articlesTitle" }}</h2>
+        <div class="pf-articles">
             {{ range first 3 $blogPages }}
-            <div class="group">
-                <p class="text-gray-400 text-sm mb-1">{{ .Date.Format "2 January 2006" }}</p>
-                <a href="{{ .RelPermalink }}" class="block group">
-                    <h3 class="inline-flex items-center text-xl font-medium text-accent-light dark:text-accent-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-200 mb-3">
-                        {{ .Title }}
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 opacity-70 group-hover:opacity-100 transition-opacity duration-200">
-                            <path d="M7 17l9.2-9.2M17 17V7H7"/>
-                        </svg>
-                    </h3>
-                </a>
-                <p class="text-gray-400">{{ .Params.description | default .Summary }}</p>
-            </div>
+            <article class="pf-article" data-reveal>
+                <p class="pf-article-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
+                <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                <p>{{ .Params.description | default .Summary | plainify | truncate 220 }}</p>
+            </article>
             {{ end }}
         </div>
-        <div class="flex justify-center mt-8">
-            <a href="{{ "blogs/" | absLangURL }}" class="text-blue-500 hover:text-blue-400 transition-colors duration-200 text-lg">{{ T "viewAll" }}</a>
+        <p class="mt-6"><a class="pf-link" href="{{ "blogs/" | absLangURL }}">{{ T "allArticles" }} →</a></p>
+    </section>
+    {{ end }}
+
+    <!-- Contact -->
+    {{ with $author }}
+    <section id="contact" class="pf-section" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="pf-h2">{{ T "contactTitle" }}</h2>
+        <p class="pf-lead" style="margin-top:0">{{ T "contactText" }}</p>
+        <div class="pf-actions">
+            {{ with .email }}<a class="pf-btn pf-btn-secondary" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+            {{ with .linkedin }}<a class="pf-btn pf-btn-secondary" href="{{ . }}" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> ({{ T "opensNewTab" }})</span></a>{{ end }}
+            <a class="pf-btn pf-btn-secondary" href="{{ "contact/" | absLangURL }}">{{ T "contactPage" }}</a>
         </div>
     </section>
     {{ end }}
 </div>
 
 <style>
-.social-icon {
-    color: #9ca3af;
-    transition: color 0.2s ease;
-}
-.social-icon:hover {
-    color: var(--brand-color);
-}
-
 .tech-carousel {
     width: 100%;
     overflow: hidden;
@@ -484,34 +341,36 @@
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .carousel-track, .carousel-track-reverse, .carousel-track-left-to-right { animation: none; }
+}
+
+.social-icon {
+    color: #6b7280;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 0.5rem;
+    transition: color 0.2s ease;
+}
+html.dark .social-icon {
+    color: #9ca3af;
+}
+.social-icon:focus-visible {
+    outline: 2px solid var(--pf-focus);
+    outline-offset: 2px;
+}
+.social-icon:hover {
+    color: var(--brand-color);
+}
+
+
 .max-w-3xl {
     border-color: rgba(75, 85, 99, 0.7); 
 }
 
-.project-card-item {
-    transition: transform 0.3s ease;
-}
-
-.project-card-item:hover {
-    transform: translateY(-3px);
-}
-
-.aspect-w-16 {
-    position: relative;
-    padding-bottom: 56.25%;
-}
-
-.aspect-w-16 > img {
-    position: absolute;
-    height: 100%;
-    width: 100%;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    object-fit: cover;
-    filter: saturate(1.1) contrast(1.1);
-}
 
 .line-clamp-2 {
     display: -webkit-box;
@@ -584,51 +443,5 @@ function showToaster(message) {
     }, 3000); 
 }
 
-// Projects Pagination
-(function() {
-    const grid = document.getElementById('projects-grid');
-    const dotsContainer = document.getElementById('project-dots');
-    if (!grid || !dotsContainer) return;
-
-    const cards = Array.from(grid.querySelectorAll('.project-card-item'));
-    const perPage = 3;
-    const totalPages = Math.ceil(cards.length / perPage);
-    let currentPage = 0;
-
-    function showPage(page) {
-        const start = page * perPage;
-        const end = start + perPage;
-        cards.forEach((card, i) => {
-            if (i >= start && i < end) {
-                card.classList.remove('hidden');
-                card.classList.add('block');
-            } else {
-                card.classList.add('hidden');
-                card.classList.remove('block');
-            }
-        });
-        dotsContainer.querySelectorAll('button').forEach((dot, i) => {
-            if (i === page) {
-                dot.classList.remove('bg-gray-600');
-                dot.classList.add('bg-blue-500', 'scale-125');
-            } else {
-                dot.classList.add('bg-gray-600');
-                dot.classList.remove('bg-blue-500', 'scale-125');
-            }
-        });
-        currentPage = page;
-    }
-
-    // Create dots
-    for (let i = 0; i < totalPages; i++) {
-        const dot = document.createElement('button');
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-gray-600 hover:bg-blue-400 transition-all duration-200';
-        dot.addEventListener('mouseenter', () => showPage(i));
-        dot.addEventListener('click', () => showPage(i));
-        dotsContainer.appendChild(dot);
-    }
-
-    showPage(0);
-})();
 </script>
 {{ end }} 

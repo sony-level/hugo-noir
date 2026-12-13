@@ -1,0 +1,10 @@
+{{- /* Returns a static file URL with ?v=<modification time>, so browsers fetch
+       the new file as soon as it changes (e.g. after replacing the photo).
+       Context: a path under static/, such as "/images/author_picture.png". */ -}}
+{{- $path := . -}}
+{{- $file := path.Join "static" $path -}}
+{{- if and (not (hasPrefix $path "http")) (fileExists $file) -}}
+{{- printf "%s?v=%d" ($path | relURL) (os.Stat $file).ModTime.Unix -}}
+{{- else -}}
+{{- $path -}}
+{{- end -}}
