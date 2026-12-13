@@ -30,7 +30,7 @@
             <div class="flex flex-wrap gap-2">
                 {{ $techs := split .tech "," }}
                 {{ range $tech := $techs }}
-                <span class="px-3 py-1 text-sm font-medium rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">{{ $tech }}</span>
+                <span class="px-3 py-1 text-sm font-medium rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">{{ $tech }}</span>
                 {{ end }}
             </div>
             <div class="flex items-center gap-2 text-text-secondary-light dark:text-text-secondary-dark">
@@ -285,7 +285,7 @@
                 <a href="{{ $prevPage.RelPermalink }}" class="group flex items-center gap-3 p-4 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-blue-400 dark:hover:border-blue-500 transition-all duration-200 hover:shadow-md">
                     <svg class="w-5 h-5 text-gray-400 group-hover:text-blue-500 transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     <div class="min-w-0">
-                        <p class="text-xs text-gray-400 mb-1">{{ T "prevProject" | default "Projet précédent" }}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">{{ T "prevProject" | default "Projet précédent" }}</p>
                         <p class="text-sm font-semibold text-text-primary-light dark:text-text-primary-dark group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors truncate">{{ $prevProject.title }}</p>
                     </div>
                 </a>
@@ -300,7 +300,7 @@
                 {{ if $nextPage }}
                 <a href="{{ $nextPage.RelPermalink }}" class="group flex items-center justify-end gap-3 p-4 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-blue-400 dark:hover:border-blue-500 transition-all duration-200 hover:shadow-md text-right">
                     <div class="min-w-0">
-                        <p class="text-xs text-gray-400 mb-1">{{ T "nextProject" | default "Projet suivant" }}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">{{ T "nextProject" | default "Projet suivant" }}</p>
                         <p class="text-sm font-semibold text-text-primary-light dark:text-text-primary-dark group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors truncate">{{ $nextProject.title }}</p>
                     </div>
                     <svg class="w-5 h-5 text-gray-400 group-hover:text-blue-500 transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -443,7 +443,7 @@
     html.dark .blog-content strong { color: #f3f4f6; }
     .blog-content img { border-radius: 0.75rem; margin: 1.5rem 0; cursor: zoom-in; transition: box-shadow 0.2s ease; }
     .blog-content img:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
-    .blog-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.875rem; }
+    .blog-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.875rem; display: block; overflow-x: auto; }
     .blog-content th { background: #f3f4f6; font-weight: 600; text-align: left; padding: 0.75rem 1rem; border: 1px solid #e5e7eb; }
     html.dark .blog-content th { background: #1f2937; border-color: #374151; color: #e5e7eb; }
     .blog-content td { padding: 0.75rem 1rem; border: 1px solid #e5e7eb; vertical-align: top; }
@@ -690,84 +690,7 @@
                         return;
                     }
 
-                    var isShell = SHELL_LANGS.test(lang || 'shell');
-
-                    if (isShell) {
-                        // TERMINAL STYLE
-                        var wrapper = document.createElement('div');
-                        wrapper.className = 'terminal-wrapper';
-                        var header = document.createElement('div');
-                        header.className = 'terminal-header';
-                        var dots = document.createElement('div');
-                        dots.className = 'terminal-dots';
-                        dots.innerHTML = '<span></span><span></span><span></span>';
-                        var langLabel = document.createElement('span');
-                        langLabel.className = 'terminal-lang';
-                        langLabel.textContent = 'zsh';
-                        var copyBtn = document.createElement('button');
-                        copyBtn.type = 'button';
-                        copyBtn.className = 'terminal-copy';
-                        copyBtn.innerHTML = copyIcon;
-                        copyBtn.addEventListener('click', function() {
-                            var text = code ? code.textContent : pre.textContent;
-                            text = text.replace(/^[\$~]+\s*/gm, '').trim();
-                            navigator.clipboard.writeText(text).then(function() {
-                                copyBtn.classList.add('copied');
-                                copyBtn.innerHTML = checkIcon;
-                                setTimeout(function() { copyBtn.classList.remove('copied'); copyBtn.innerHTML = copyIcon; }, 2000);
-                            });
-                        });
-                        header.appendChild(dots);
-                        header.appendChild(langLabel);
-                        header.appendChild(copyBtn);
-                        wrapper.appendChild(header);
-                        pre.parentNode.insertBefore(wrapper, pre);
-                        wrapper.appendChild(pre);
-                        if (code) colorizeShell(code);
-                    } else {
-                        // IDE STYLE
-                        var displayLang = lang ? (LANG_LABELS[lang] || lang) : 'Text';
-                        var wrapper = document.createElement('div');
-                        wrapper.className = 'ide-wrapper';
-                        var header = document.createElement('div');
-                        header.className = 'ide-header';
-                        var headerLeft = document.createElement('div');
-                        headerLeft.className = 'ide-header-left';
-                        var langIcon = document.createElement('span');
-                        langIcon.className = 'ide-lang-icon lang-' + (lang || 'text');
-                        langIcon.textContent = (lang || 'T').substring(0, 2).toUpperCase();
-                        var langLabel = document.createElement('span');
-                        langLabel.className = 'ide-lang';
-                        langLabel.textContent = displayLang;
-                        headerLeft.appendChild(langIcon);
-                        headerLeft.appendChild(langLabel);
-                        var copyBtn = document.createElement('button');
-                        copyBtn.type = 'button';
-                        copyBtn.className = 'ide-copy';
-                        copyBtn.innerHTML = copyIcon;
-                        copyBtn.addEventListener('click', function() {
-                            var text = code ? code.textContent : pre.textContent;
-                            navigator.clipboard.writeText(text).then(function() {
-                                copyBtn.classList.add('copied');
-                                copyBtn.innerHTML = checkIcon;
-                                setTimeout(function() { copyBtn.classList.remove('copied'); copyBtn.innerHTML = copyIcon; }, 2000);
-                            });
-                        });
-                        header.appendChild(headerLeft);
-                        header.appendChild(copyBtn);
-                        wrapper.appendChild(header);
-                        pre.parentNode.insertBefore(wrapper, pre);
-                        wrapper.appendChild(pre);
-                        // Apply Prism.js (autoloader handles all languages)
-                        if (code && window.Prism) {
-                            if (lang && lang !== 'text') code.className = 'language-' + lang;
-                            if (Prism.plugins && Prism.plugins.autoloader) {
-                                Prism.plugins.autoloader.languages_path =
-                                    'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/';
-                            }
-                            try { Prism.highlightElement(code); } catch(e) {}
-                        }
-                    }
+                    // Regular code blocks are built by the site-wide script in baseof.html.
                 } catch(e) {}
             })(allPres[k]);
         }
