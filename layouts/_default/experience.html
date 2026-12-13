@@ -1,132 +1,36 @@
 {{ define "main" }}
+{{ partial "portfolio-styles.html" . }}
 <div class="max-w-4xl mx-auto px-4 py-12">
-    <div class="flex items-center justify-between mb-3">
-        <h1 class="text-5xl font-bold text-text-primary-light dark:text-text-primary-dark">{{ .Title }}</h1>
-        <!-- View CV Button -->
-        <button type="button" onclick="showCVModal()" class="inline-flex items-center gap-2 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium rounded-lg shadow hover:shadow-lg transition-all duration-200 hover:scale-105">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-            </svg>
-            <span>{{ T "viewCV" | default "View CV" }}</span>
-        </button>
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <h1 class="text-4xl md:text-5xl font-bold">{{ .Title }}</h1>
+        {{ $authorData := index site.Data .Language.Lang "author" }}
+        {{ with $authorData.author.cv }}
+        <a class="pf-btn pf-btn-primary" href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ T "openCVLabel" }}">
+            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+            {{ T "openCV" }}
+        </a>
+        {{ end }}
     </div>
     <div class="mb-12 bg-bg-primary-light dark:bg-bg-secondary-dark p-8 rounded-lg border border-border-primary-light dark:border-border-primary-dark">
         <div class="intro-section">
             <div class="text-text-secondary-light dark:text-text-secondary-dark text-3xl prose prose-invert prose-l max-w-none">
                 {{ .Content }}
             </div>
-            <div class="mt-8 text-sl flex flex-wrap gap-4">
-                <div class="stat-box">
-                    <div class="stat-number">9+</div>
-                    <div class="stat-label">Technologies Used</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number">5+</div>
-                    <div class="stat-label">Projects Completed</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number">1+</div>
-                    <div class="stat-label">Recommendations Received</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number">5+</div>
-                    <div class="stat-label">Courses Completed</div>
-                </div>
-
-            </div>
         </div>
     </div>
-    <div class="space-y-8">
+    <div class="pf-timeline">
         {{ $experienceData := index site.Data .Language.Lang "experience" }}
-        {{ with $experienceData.experience }}
-            {{ range . }}
-            <div class="group relative pl-8 before:content-[''] before:absolute before:left-0 before:top-0 before:w-[2px] before:h-full before:bg-border-secondary-light dark:before:bg-border-secondary-dark before:rounded-full">
-                <div class="absolute -left-1.5 top-0 w-2 h-2 bg-border-secondary-light dark:bg-border-secondary-dark rounded-full"></div>
-                <div class="p-6 rounded-lg bg-bg-primary-light dark:bg-bg-secondary-dark transition-all duration-300 border border-border-primary-light dark:border-border-primary-dark">
-                    <div class="mb-3">
-                        {{ if .company }}
-                            <div class="text-text-secondary-light dark:text-text-secondary-dark text-lg mb-1">
-                                {{ if .company_link }}
-                                    <a href="{{ .company_link }}" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-xl font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-accent-light dark:hover:text-accent-dark transition-colors duration-200">
-                                        {{ .company }}
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-70 group-hover:opacity-100 transition-opacity duration-200">
-                                            <path d="M7 17l9.2-9.2M17 17V7H7"/>
-                                        </svg>
-                                    </a>
-                                {{ else }}
-                                    {{ .company }}
-                                {{ end }}
-                            </div>
-                        {{ end }}
-                        <div class="flex flex-col md:flex-row md:items-center gap-1 mb-1">
-                            <h3 class="text-3xl font-semibold text-text-primary-light dark:text-text-primary-dark">{{ .role }}</h3>
-                        </div>
-                    </div>
-
-                    <div class="flex-grow">
-                            <div class="period text-text-secondary-light dark:text-text-secondary-dark text-lg prose">
-                                {{ .period }}
-                            </div>
-                            {{ if .country }}
-                            <div class="country text-text-secondary-light dark:text-text-secondary-dark text-lg prose">
-                                {{ .country }}
-                            </div>
-                            {{ end }}
-                        {{ if .responsibilities }}
-                        <div class="mt-4">
-                            <h4 class="text-lg font-medium text-text-primary-light dark:text-text-primary-dark mb-3">Key Responsibilities:</h4>
-                            <ul class="list-none space-y-2">
-                                {{ range .responsibilities }}
-                                <li class="text-text-secondary-light dark:text-text-secondary-dark text-lg prose">
-                                    {{ . }}
-                                </li>
-                                {{ end }}
-                            </ul>
-                        </div>
-                        {{ end }}
-
-                        {{ if .technologies }}
-                        <div class="mt-4 flex flex-wrap gap-2">
-                            {{ range .technologies }}
-                            <span class="px-3 py-1 text-sm bg-bg-primary-light dark:bg-bg-tertiary-dark text-text-secondary-light dark:text-text-secondary-dark rounded-full">{{ . }}</span>
-                            {{ end }}
-                        </div>
-                        {{ end }}
-
-                        {{ if .slug }}
-                        <div class="mt-6">
-                            {{ $detailURL := printf "experience/%s/" .slug | absLangURL }}
-                            <a href="{{ $detailURL }}" class="inline-flex items-center gap-2 px-4 py-2 bg-accent-light dark:bg-accent-dark text-white rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 transition-all duration-200 shadow-sm hover:shadow-md">
-                                <span class="font-medium">{{ T "viewDetails" | default "View Details" }}</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                                </svg>
-                            </a>
-                        </div>
-                        {{ end }}
-
-                        {{ if eq .company "GitHub" }}
-                        <div class="mt-4">
-                            <a href="{{ site.Params.github }}" 
-                               class="github-link inline-flex items-center gap-2 text-accent-light dark:text-accent-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-300 relative">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                                </svg>
-                                <span class="text-sm">@{{ site.Params.github_username }}</span>
-                            </a>
-                        </div>
-                        {{ end }}
-                    </div>
-                </div>
-            </div>
-            {{ end }}
-        {{ else }}
-            <div class="text-text-secondary-light dark:text-text-secondary-dark p-6 bg-bg-primary-light dark:bg-bg-secondary-dark rounded-lg border border-border-primary-light dark:border-border-primary-dark">
-                <p class="text-center">No experience data found. Please add some experience entries to your site configuration.</p>
-            </div>
+        {{ range $experienceData.experience }}
+            {{ partial "experience-entry.html" (dict "exp" . "headingLevel" 2) }}
         {{ end }}
     </div>
+
+    {{ with index site.Data .Language.Lang "community" }}
+    <section class="pf-section" aria-labelledby="community-title">
+        <h2 id="community-title" class="pf-h2">{{ T "communityTitle" }}</h2>
+        {{ partial "community-list.html" $ }}
+    </section>
+    {{ end }}
 
 </div>
 
@@ -210,22 +114,6 @@
         background: linear-gradient(90deg, transparent, rgba(107, 114, 128, 0.5), transparent); /* border-secondary-dark with alpha */
     }
 
-    .stat-box {
-        @apply bg-bg-primary-light dark:bg-bg-tertiary-dark p-4 rounded-lg border border-border-primary-light dark:border-border-primary-dark flex-1 min-w-[120px] text-center transition-all duration-300;
-    }
-    
-    .stat-box:hover {
-        @apply border-accent-light dark:border-accent-dark bg-bg-primary-light dark:bg-bg-tertiary-dark;
-        transform: translateY(-2px);
-    }
-    
-    .stat-number {
-        @apply text-3xl font-bold text-accent-light dark:text-accent-dark mb-1;
-    }
-    
-    .stat-label {
-        @apply text-sm text-text-secondary-light dark:text-text-secondary-dark;
-    }
     
     .github-link {
         position: relative;
@@ -252,55 +140,5 @@
     }
 </style>
 
-<!-- CV Modal -->
-<div id="cvModal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden flex items-center justify-center p-4" onclick="closeCVModal(event)">
-    <div class="relative bg-bg-primary-light dark:bg-bg-secondary-dark rounded-xl w-full max-w-5xl flex flex-col shadow-2xl" style="height:90vh" onclick="event.stopPropagation()">
-
-        <!-- Header bar -->
-        <div class="flex items-center justify-between px-5 py-3 border-b border-border-primary-light dark:border-border-primary-dark shrink-0 rounded-t-xl">
-            <span class="text-sm font-semibold text-text-primary-light dark:text-text-primary-dark">
-                Curriculum Vitae — Level Sony
-            </span>
-            <button type="button" onclick="closeCVModal()"
-                    class="p-1.5 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-                    aria-label="Close">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
-        </div>
-
-        <!-- PDF viewer -->
-        <iframe id="cvFrame" title="CV" class="flex-1 w-full rounded-b-xl" style="border:none;"></iframe>
-    </div>
-</div>
-
-<script>
-const CV_URL = '{{ if eq .Language.Lang "fr" }}/cv/Cv_fr.pdf{{ else }}/cv/Cv_en.pdf{{ end }}';
-let cvLoaded = false;
-
-function showCVModal() {
-    const modal = document.getElementById('cvModal');
-    const frame = document.getElementById('cvFrame');
-    if (!cvLoaded) {
-        frame.src = CV_URL;
-        cvLoaded = true;
-    }
-    modal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-}
-
-function closeCVModal(event) {
-    const modal = document.getElementById('cvModal');
-    if (modal) {
-        modal.classList.add('hidden');
-        document.body.style.overflow = 'auto';
-    }
-}
-
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeCVModal();
-});
-</script>
 
 {{ end }} 
