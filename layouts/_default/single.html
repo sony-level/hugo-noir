@@ -1,17 +1,19 @@
 {{ define "main" }}
 {{ if eq .Section "blogs" }}
-<!-- Blog layout matching project detail style -->
-<div class="max-w-7xl mx-auto px-4 py-12">
+{{ partial "portfolio-styles.html" . }}
+{{ $newTab := printf " (%s)" (T "opensNewTab") }}
+<!-- Blog post: centred like the rest of the site; table of contents + article, comments below -->
+<div class="bp w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-12">
     <!-- Back link -->
-    <a href="{{ "blogs/" | absLangURL }}" class="inline-flex items-center gap-2 text-text-secondary-light dark:text-text-secondary-dark hover:text-accent-light dark:hover:text-accent-dark transition-colors duration-200 mb-8">
+    <a href="{{ "blogs/" | absLangURL }}" class="bp-back inline-flex items-center gap-2 text-text-secondary-light dark:text-text-secondary-dark hover:text-accent-light dark:hover:text-accent-dark transition-colors duration-200 mb-8">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         {{ T "backToBlogs" | default "Retour aux articles" }}
     </a>
 
     <!-- Header -->
     <header class="mb-10">
-        <h1 class="text-3xl md:text-5xl font-bold mb-4 text-text-primary-light dark:text-text-primary-dark">{{ .Title }}</h1>
-        <p class="text-lg text-text-secondary-light dark:text-text-secondary-dark mb-5">{{ .Params.description }}</p>
+        <h1 class="bp-title text-3xl md:text-5xl font-bold mb-4 text-text-primary-light dark:text-text-primary-dark">{{ .Title }}</h1>
+        {{ with .Params.description }}<p class="bp-desc text-lg text-text-secondary-light dark:text-text-secondary-dark mb-5">{{ . }}</p>{{ end }}
 
         <!-- Meta info -->
         <div class="flex flex-wrap items-center gap-4 mb-6 text-sm text-text-secondary-light dark:text-text-secondary-dark">
@@ -23,7 +25,11 @@
             {{ end }}
             <div class="flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+            </div>
+            <div class="flex items-center gap-2">
+                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+                <span>{{ T "blogMinRead" .ReadingTime }}</span>
             </div>
         </div>
 
@@ -32,25 +38,25 @@
         <div class="flex flex-wrap items-center justify-between gap-3 md:gap-4 mb-6">
             <div class="flex flex-wrap gap-2">
                 {{ range .Params.tags }}
-                <span class="px-3 py-1 text-sm font-medium rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">{{ . }}</span>
+                <span class="bp-tag">{{ . }}</span>
                 {{ end }}
             </div>
-            <div class="flex items-center gap-2 text-text-secondary-light dark:text-text-secondary-dark">
+            <div class="flex flex-wrap items-center gap-2 text-text-secondary-light dark:text-text-secondary-dark">
                 <span class="text-xs font-semibold uppercase tracking-wide">{{ T "share" | default "Share" }}</span>
-                <div class="flex items-center gap-2">
-                    <a class="p-2 rounded-full transition-colors" style="background:#000;color:#fff" href="https://twitter.com/intent/tweet?text={{ urlquery .Title }}&url={{ urlquery $shareURL }}" target="_blank" aria-label="Share on X">
+                <div class="bp-share flex flex-wrap items-center gap-2">
+                    <a class="p-2 rounded-full transition-colors" style="background:#000;color:#fff" href="https://twitter.com/intent/tweet?text={{ urlquery .Title }}&url={{ urlquery $shareURL }}" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h4.5l3.3 4.7L15.1 3H20l-5.3 7.3L20 21h-4.5l-3.3-4.7L8.9 21H4l5.4-7.7L4 3Z"/></svg>
                     </a>
-                    <a class="p-2 rounded-full transition-colors" style="background:#FF4500;color:#fff" href="https://www.reddit.com/submit?url={{ urlquery $shareURL }}&title={{ urlquery .Title }}" target="_blank" aria-label="Share on Reddit">
+                    <a class="p-2 rounded-full transition-colors" style="background:#FF4500;color:#fff" href="https://www.reddit.com/submit?url={{ urlquery $shareURL }}&title={{ urlquery .Title }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12s4.477 10 10 10 10-4.477 10-10Zm-6.07-1.64a1.13 1.13 0 0 1 1.6.189 1.12 1.12 0 0 1-.19 1.595c.12.3.18.62.18.944 0 1.97-2.24 3.57-5 3.57s-5-1.6-5-3.57c0-.32.06-.64.18-.94a1.12 1.12 0 0 1-.19-1.6 1.13 1.13 0 0 1 1.6-.19c.52-.33 1.18-.54 1.9-.57l.72-3.38c.05-.2.28-.34.5-.28l1.94.44c.2-.34.57-.57 1-.57.64 0 1.15.5 1.15 1.13 0 .63-.51 1.14-1.15 1.14-.64 0-1.15-.51-1.15-1.14 0-.08.01-.16.03-.24l-1.6-.36-.64 3.01c.78.02 1.48.23 2 .56Zm-4.88 3.81c0-.63-.51-1.14-1.15-1.14-.63 0-1.15.51-1.15 1.14 0 .63.52 1.14 1.15 1.14.64 0 1.15-.51 1.15-1.14Zm4.5 1.55a.4.4 0 0 0-.56-.11c-.5.33-1.33.73-2.5.73-1.18 0-2-.4-2.51-.73a.4.4 0 1 0-.45.67c.66.44 1.6.9 2.96.9 1.35 0 2.28-.46 2.94-.9a.4.4 0 0 0 .12-.56Zm.14-2.69c-.63 0-1.14.51-1.14 1.14 0 .63.51 1.14 1.14 1.14.63 0 1.15-.51 1.15-1.14 0-.63-.52-1.14-1.15-1.14Z"/></svg>
                     </a>
-                    <a class="p-2 rounded-full transition-colors" style="background:#25D366;color:#fff" href="https://wa.me/?text={{ urlquery (printf "%s %s" .Title $shareURL) }}" target="_blank" aria-label="Share on WhatsApp">
+                    <a class="p-2 rounded-full transition-colors" style="background:#25D366;color:#fff" href="https://wa.me/?text={{ urlquery (printf "%s %s" .Title $shareURL) }}" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a10 10 0 0 0-8.7 14.93L2 22l5.2-1.36A10 10 0 1 0 12.04 2Zm0 18a7.94 7.94 0 0 1-4.07-1.12l-.29-.17-3.08.8.82-3-.19-.31A7.95 7.95 0 1 1 12.04 20Zm4.43-5.8c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.94-1.22-.72-.64-1.2-1.42-1.34-1.66-.14-.24-.01-.37.11-.49.12-.12.24-.29.36-.43.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.83-.2-.48-.41-.42-.55-.43l-.47-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.15 1.51.09.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>
                     </a>
                     <a class="p-2 rounded-full transition-colors" style="background:#E4405F;color:#fff" href="#" data-copy-link data-url="{{ $shareURL }}" aria-label="Copy link for Instagram">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm0 2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7Zm5 2.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5ZM17.5 6a1 1 0 1 1-1 1 1 1 0 0 1 1-1Z"/></svg>
                     </a>
-                    <a class="p-2 rounded-full transition-colors" style="background:#0A0A0A;color:#fff" href="https://dev.to/new?prefill={{ urlquery .Title }}&canonical_url={{ urlquery $shareURL }}" target="_blank" aria-label="Save on Dev.to">
+                    <a class="p-2 rounded-full transition-colors" style="background:#0A0A0A;color:#fff" href="https://dev.to/new?prefill={{ urlquery .Title }}&canonical_url={{ urlquery $shareURL }}" target="_blank" rel="noopener noreferrer" aria-label="Save on Dev.to">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm4.2 5.2H5.8v7.6h1.9c1.6 0 2.4-.8 2.4-2.4V10c0-1.6-.8-2.4-2.4-2.4Zm.1 1.6c.6 0 .9.3.9 1v3.2c0 .7-.3 1-.9 1h-.6V9.8h.6Zm6.7-1.6h-2.6v9.2h1.6v-2.7h1c1.4 0 2.2-.8 2.2-2.3v-1.9c0-1.5-.8-2.3-2.2-2.3Zm-.1 1.5c.5 0 .7.3.7.8v1.9c0 .6-.2.8-.7.8h-.9V9.7h.9ZM18.2 8h-1.7l-1.1 9.2h1.6l.2-2h1l.2 2h1.6L18.2 8Zm-.9 5.7.3-3.4.3 3.4h-.6Z"/></svg>
                     </a>
                 </div>
@@ -60,7 +66,7 @@
         <!-- Banner Image -->
         {{ with .Params.image }}
         <div class="mt-6 -mx-4 md:mx-0 rounded-none md:rounded-xl overflow-hidden">
-            <img src="{{ . }}" alt="{{ $.Title }}" class="w-full h-auto max-h-[28rem] object-cover" loading="eager">
+            <img src="{{ . }}" alt="" class="w-full h-auto max-h-[28rem] object-cover" loading="eager" fetchpriority="high">
         </div>
         {{ end }}
     </header>
@@ -68,7 +74,7 @@
     <!-- Mobile TOC -->
     {{ if .Params.toc }}
     <details class="lg:hidden mb-6 p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-neutral-800/50">
-        <summary class="text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark cursor-pointer">{{ T "tableOfContents" | default "Table des matières" }}</summary>
+        <summary class="bp-toc-summary text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark cursor-pointer">{{ T "tableOfContents" | default "Table des matières" }}</summary>
         <nav class="toc-nav mt-3 text-sm">
             {{ .TableOfContents }}
         </nav>
@@ -82,7 +88,7 @@
         {{ if .Params.toc }}
         <aside class="hidden lg:block lg:w-72 shrink-0 order-2 lg:order-1">
             <div class="lg:sticky lg:top-8">
-                <h4 class="text-sm font-bold uppercase tracking-wider text-text-primary-light dark:text-text-primary-dark mb-4">{{ T "tableOfContents" | default "Table des matières" }}</h4>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-text-primary-light dark:text-text-primary-dark mb-4">{{ T "tableOfContents" | default "Table des matières" }}</h2>
                 <nav id="toc-nav" class="toc-nav space-y-2 text-sm max-h-[70vh] overflow-y-auto pr-2">
                     {{ .TableOfContents }}
                 </nav>
@@ -163,12 +169,12 @@
             </div>
             {{ end }}
 
-            <!-- Comments Mobile -->
-            <div class="lg:hidden mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
-                <h3 class="text-xl font-bold mb-6 text-text-primary-light dark:text-text-primary-dark flex items-center gap-2">
+            <!-- Comments (GitHub Discussions via giscus) -->
+            <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
+                <h2 class="text-xl font-bold mb-6 text-text-primary-light dark:text-text-primary-dark flex items-center gap-2">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
                     {{ T "comments" | default "Commentaires" }}
-                </h3>
+                </h2>
 <script>
 // giscus theme: the rounded portfolio themes (static/css/giscus-*.css) are fetched by
 // giscus.app from this site, which only works over public HTTPS with the CORS header set
@@ -186,75 +192,10 @@ window.giscusThemeFor = window.giscusThemeFor || function(dark) {
                     function getGiscusTheme() {
                         return window.giscusThemeFor(document.documentElement.classList.contains('dark'));
                     }
-                    document.addEventListener('DOMContentLoaded', function() {
+                    function loadGiscus() {
                         var container = document.getElementById('giscus-container-mobile');
                         if (!container || container.querySelector('iframe')) return;
-                        var desktopSidebar = document.querySelector('aside .comments-sidebar-widget');
-                        if (desktopSidebar && window.getComputedStyle(desktopSidebar.closest('aside')).display !== 'none') return;
                         var script = document.createElement('script');
-                        script.src = 'https://giscus.app/client.js';
-                        script.setAttribute('data-repo', '{{ site.Params.giscus.repo }}');
-                        script.setAttribute('data-repo-id', '{{ site.Params.giscus.repoId }}');
-                        script.setAttribute('data-category', '{{ site.Params.giscus.category }}');
-                        script.setAttribute('data-category-id', '{{ site.Params.giscus.categoryId }}');
-                        script.setAttribute('data-mapping', 'title');
-                        script.setAttribute('data-strict', '1');
-                        script.setAttribute('data-reactions-enabled', '1');
-                        script.setAttribute('data-emit-metadata', '1');
-                        script.setAttribute('data-input-position', 'top');
-                        script.setAttribute('data-theme', getGiscusTheme());
-                        script.setAttribute('data-lang', '{{ .Language.Lang }}');
-                        script.setAttribute('data-loading', 'lazy');
-                        script.crossOrigin = 'anonymous';
-                        script.async = true;
-                        container.appendChild(script);
-                    });
-                })();
-                </script>
-            </div>
-        </div>
-
-        <!-- Comments Right Sidebar (desktop) -->
-        <aside class="hidden lg:block lg:w-80 shrink-0 order-3">
-            <div class="sticky top-8">
-                <h4 class="text-sm font-bold uppercase tracking-wider text-text-primary-light dark:text-text-primary-dark mb-4 flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                    {{ T "comments" | default "Commentaires" }}
-                </h4>
-
-                <!-- GitHub login prompt -->
-                <div id="gh-login-prompt" class="mb-4 p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-neutral-800/50 flex items-center gap-3">
-                    <div class="shrink-0 w-8 h-8 rounded-full bg-gray-900 dark:bg-white flex items-center justify-center">
-                        <svg class="w-5 h-5 text-white dark:text-gray-900" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-xs font-medium text-gray-700 dark:text-gray-200">{{ T "ghLoginTitle" | default "Connectez-vous avec GitHub" }}</p>
-                        <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-0.5">{{ T "ghLoginDescShort" | default "Pour commenter via GitHub Discussions" }}</p>
-                    </div>
-                </div>
-
-                <!-- Connected alert -->
-                <div id="gh-connected-alert" class="hidden mb-4 p-3 rounded-xl border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20 flex items-center gap-2 animate-fade-in">
-                    <div class="shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
-                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    </div>
-                    <p class="text-xs font-medium text-green-700 dark:text-green-300 flex-1">{{ T "ghConnected" | default "Connecté avec GitHub" }}</p>
-                    <button onclick="this.parentElement.classList.add('hidden')" class="shrink-0 text-green-500 hover:text-green-700 dark:hover:text-green-300">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                    </button>
-                </div>
-
-                <!-- Giscus widget -->
-                <div id="giscus-container" class="comments-sidebar-widget max-h-[70vh] overflow-y-auto pr-1"></div>
-                <script>
-                (function() {
-                    function getGiscusTheme() {
-                        return window.giscusThemeFor(document.documentElement.classList.contains('dark'));
-                    }
-                    function loadGiscus() {
-                        const container = document.getElementById('giscus-container');
-                        if (!container || container.querySelector('iframe')) return;
-                        const script = document.createElement('script');
                         script.src = 'https://giscus.app/client.js';
                         script.setAttribute('data-repo', '{{ site.Params.giscus.repo }}');
                         script.setAttribute('data-repo-id', '{{ site.Params.giscus.repoId }}');
@@ -273,33 +214,21 @@ window.giscusThemeFor = window.giscusThemeFor || function(dark) {
                         container.appendChild(script);
                     }
                     function updateGiscusTheme() {
-                        const iframe = document.querySelector('iframe.giscus-frame');
+                        var iframe = document.querySelector('iframe.giscus-frame');
                         if (!iframe) return;
-                        iframe.contentWindow.postMessage(
-                            { giscus: { setConfig: { theme: getGiscusTheme() } } },
-                            'https://giscus.app'
-                        );
+                        iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: getGiscusTheme() } } }, 'https://giscus.app');
                     }
-                    const observer = new MutationObserver(function(mutations) {
-                        mutations.forEach(function(m) {
-                            if (m.attributeName === 'class') updateGiscusTheme();
-                        });
-                    });
-                    observer.observe(document.documentElement, { attributes: true });
-                    if (document.readyState === 'loading') {
-                        document.addEventListener('DOMContentLoaded', loadGiscus);
-                    } else {
-                        loadGiscus();
-                    }
+                    new MutationObserver(function(mutations) {
+                        mutations.forEach(function(m) { if (m.attributeName === 'class') updateGiscusTheme(); });
+                    }).observe(document.documentElement, { attributes: true });
+                    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', loadGiscus); }
+                    else { loadGiscus(); }
                 })();
                 </script>
-                <noscript>
-                    <p class="text-xs text-gray-500 dark:text-gray-400 text-center py-4">
-                        {{ T "commentsRequireJS" | default "Les commentaires nécessitent JavaScript et une connexion GitHub." }}
-                    </p>
-                </noscript>
+                <noscript><p class="text-sm text-gray-500 dark:text-gray-400">{{ T "commentsRequireJS" | default "Les commentaires nécessitent JavaScript et une connexion GitHub." }}</p></noscript>
             </div>
-        </aside>
+        </div>
+
     </div>
 
     <!-- AI Summary — one line below comments -->
@@ -310,15 +239,15 @@ window.giscusThemeFor = window.giscusThemeFor || function(dark) {
     {{ $aiEncoded := $aiPrompt | urlquery }}
     <div class="mt-6 px-4 text-sm text-center text-text-secondary-light dark:text-text-secondary-dark">
         <span class="font-medium mr-3">{{ if eq $aiLang "fr" }}Résumer avec l'IA :{{ else }}Summarize with AI:{{ end }}</span>
-        <a href="https://chatgpt.com/?q={{ $aiEncoded }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-medium mx-2 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+        <a href="https://chatgpt.com/?q={{ $aiEncoded }}" target="_blank" rel="noopener noreferrer" class="bp-ai inline-flex items-center gap-1.5 font-medium mx-2 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 19.9a6.051 6.051 0 0 0 5.772-4.206 5.988 5.988 0 0 0 3.997-2.9 6.046 6.046 0 0 0-.747-7.073zm-5.731 6.124a4.56 4.56 0 0 1-1.19-.156l.782-1.354a2.74 2.74 0 0 0 .935.163 2.773 2.773 0 0 0 2.773-2.774V9.834a2.773 2.773 0 0 0-2.773-2.773h-.012a2.773 2.773 0 0 0-2.772 2.773v1.553l-1.554-.898V9.834a4.327 4.327 0 0 1 4.327-4.327h.012a4.327 4.327 0 0 1 4.327 4.327v2.09a4.326 4.326 0 0 1-4.855 4.22zm-6.39-3.64a2.773 2.773 0 0 0 2.773 2.774h.012a2.773 2.773 0 0 0 2.773-2.773v-1.553l1.554.898v.655a4.327 4.327 0 0 1-4.327 4.327h-.012a4.327 4.327 0 0 1-4.327-4.327V9.834a4.327 4.327 0 0 1 4.855-4.22 4.56 4.56 0 0 1 1.19.156l-.782 1.354a2.74 2.74 0 0 0-.935-.163 2.773 2.773 0 0 0-2.773 2.773z"/></svg>
             ChatGPT
         </a>
-        <a href="https://claude.ai/new?q={{ $aiEncoded }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-medium mx-2 hover:text-orange-500 dark:hover:text-orange-400 transition-colors">
+        <a href="https://claude.ai/new?q={{ $aiEncoded }}" target="_blank" rel="noopener noreferrer" class="bp-ai inline-flex items-center gap-1.5 font-medium mx-2 hover:text-orange-500 dark:hover:text-orange-400 transition-colors">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.304 3H6.696L2 12l4.696 9h10.608L24 12zM12 16.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
             Claude
         </a>
-        <a href="https://www.perplexity.ai/?q={{ $aiEncoded }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-medium mx-2 hover:text-blue-500 dark:hover:text-blue-400 transition-colors">
+        <a href="https://www.perplexity.ai/?q={{ $aiEncoded }}" target="_blank" rel="noopener noreferrer" class="bp-ai inline-flex items-center gap-1.5 font-medium mx-2 hover:text-blue-500 dark:hover:text-blue-400 transition-colors">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.572 3.428L15.5 8.5H22v7h-6.5l5.072 5.072-1.415 1.414L14 16.415V22h-4v-5.585l-5.157 5.657-1.414-1.415L8.5 15.5H2v-7h6.5L3.428 3.428 4.843 2.014 12 9.172l7.157-7.158z"/></svg>
             Perplexity
         </a>
@@ -476,6 +405,17 @@ window.giscusThemeFor = window.giscusThemeFor || function(dark) {
         display: flex; align-items: center; justify-content: center; transition: background 0.2s;
     }
     .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+
+
+    /* Blog post page */
+    .bp-back { min-height: 44px; }
+    .bp-title { max-width: 52rem; }
+    .bp-desc { max-width: 48rem; }
+    .bp-tag { display: inline-block; padding: 0.25rem 0.625rem; border-radius: 9999px; font-size: 0.8125rem; font-weight: 600; background: var(--pf-chip); color: var(--pf-muted); }
+    .bp-share a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; }
+    .bp-share a:focus-visible, .bp-back:focus-visible, .bp-ai:focus-visible { outline: 2px solid var(--pf-focus); outline-offset: 2px; }
+    .bp-toc-summary { min-height: 44px; display: flex; align-items: center; }
+    .bp-ai { min-height: 44px; }
 
     /* TOC styles */
     .toc-nav ul { list-style: none; padding-left: 0; }
@@ -927,40 +867,5 @@ document.addEventListener('DOMContentLoaded', function() {
     updateActive();
 });
 
-// Giscus GitHub connection detection
-(function() {
-    let ghConnected = false;
-    function showGhToast(message) {
-        const toast = document.createElement('div');
-        toast.className = 'gh-toast success';
-        toast.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' + message;
-        document.body.appendChild(toast);
-        requestAnimationFrame(() => { requestAnimationFrame(() => { toast.classList.add('show'); }); });
-        setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 500); }, 4000);
-    }
-    function onGhConnected() {
-        if (ghConnected) return; ghConnected = true;
-        const prompt = document.getElementById('gh-login-prompt');
-        const alert = document.getElementById('gh-connected-alert');
-        if (prompt) prompt.classList.add('hidden');
-        if (alert) alert.classList.remove('hidden');
-        showGhToast('{{ T "ghToastConnected" | default "Connexion GitHub réussie !" }}');
-        setTimeout(() => { if (alert) alert.classList.add('hidden'); }, 8000);
-    }
-    window.addEventListener('message', function(event) {
-        if (event.origin !== 'https://giscus.app') return;
-        try {
-            const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-            if (data && data.giscus && data.giscus.discussion) onGhConnected();
-        } catch(e) {}
-    });
-    let checkCount = 0;
-    const checkInterval = setInterval(function() {
-        checkCount++;
-        if (checkCount > 30 || ghConnected) { clearInterval(checkInterval); return; }
-        const iframe = document.querySelector('iframe.giscus-frame');
-        if (!iframe) return;
-    }, 2000);
-})();
 </script>
 {{ end }}
