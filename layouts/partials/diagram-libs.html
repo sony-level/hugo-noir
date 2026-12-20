@@ -1,0 +1,25 @@
+{{- /* Diagram libraries, loaded only on pages whose Markdown has a matching code fence.
+       Context: dict "page" (the page) and "where": "head" (preload hints, in <head>)
+       or "body" (the scripts, after the content).
+       Mermaid is ~3 MB: the head hint starts the download with the page, the body
+       script is deferred so it never blocks rendering and is ready before the
+       DOMContentLoaded handlers that draw the diagrams. */ -}}
+{{- $mermaid := "https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.min.js" -}}
+{{- $excalidraw := "https://unpkg.com/@excalidraw/excalidraw@0.17.0/dist/excalidraw.min.js" -}}
+{{- $raw := "" -}}
+{{- with .page }}{{ if .IsPage }}{{ $raw = .RawContent }}{{ end }}{{ end -}}
+{{- $hasMermaid := findRE `(?m)^\s*(\x60{3}|~{3})\s*mermaid\b` $raw 1 -}}
+{{- $hasExcalidraw := findRE `(?m)^\s*(\x60{3}|~{3})\s*excalidraw\b` $raw 1 -}}
+{{- if eq .where "head" -}}
+  {{- if $hasMermaid }}
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" href="{{ $mermaid }}" as="script">
+  {{- end -}}
+{{- else -}}
+  {{- if $hasMermaid }}
+<script defer src="{{ $mermaid }}"></script>
+  {{- end -}}
+  {{- if $hasExcalidraw }}
+<script type="module" src="{{ $excalidraw }}"></script>
+  {{- end -}}
+{{- end -}}
