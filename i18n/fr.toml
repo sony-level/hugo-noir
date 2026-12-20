@@ -332,3 +332,37 @@ other = "Page suivante"
 
 [blogPage]
 other = "Page"
+
+[projCatPersonnel]
+other = "Personnel"
+
+[projCatEducatif]
+other = "Éducatif"
+
+[projCatCollaboratif]
+other = "Collaboratif"
+
+[projCatOpenSource]
+other = "Open source"
+
+[projCatLobby]
+other = "Lobby"
+
+[projOtherLead]
+other = "Mes autres projets, classés par catégorie."
+
+[projFilterLabel]
+other = "Filtrer les projets par catégorie"
+
+[projCount]
+one = "{{ .Count }} projet"
+other = "{{ .Count }} projets"
+
+[projNone]
+other = "Aucun projet dans cette catégorie pour le moment."
+
+[projVisit]
+other = "Visiter"
+
+[projArticle]
+other = "Article"

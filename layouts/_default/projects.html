@@ -1,15 +1,21 @@
 {{ define "main" }}
 {{ partial "portfolio-styles.html" . }}
 {{ $projectsData := index site.Data .Language.Lang "projects" }}
-{{ $lang := .Language.Lang }}
 {{ $featured := $projectsData.featured | default slice }}
-<div class="max-w-5xl mx-auto px-4 py-12">
-  <h1 class="text-3xl md:text-5xl font-bold mb-4 text-text-primary-light dark:text-text-primary-dark">
-    {{ .Title }}
-  </h1>
+{{ $others := where $projectsData.projects "slug" "not in" $featured }}
+{{ $catLabels := dict "personnel" (T "projCatPersonnel") "educatif" (T "projCatEducatif") "collaboratif" (T "projCatCollaboratif") "open-source" (T "projCatOpenSource") "lobby" (T "projCatLobby") }}
+{{/* Filters come from the data: only categories that have a project, with their count. */}}
+{{ $cats := slice }}
+{{ range $others }}{{ with .category }}{{ if not (in $cats .) }}{{ $cats = $cats | append . }}{{ end }}{{ end }}{{ end }}
+{{ $newTab := printf " (%s)" (T "opensNewTab") }}
+<div class="pj w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-12">
+  <header class="pj-head">
+    <h1 class="pf-hero-title">{{ .Title }}</h1>
+    {{ with .Content }}<div class="pf-lead">{{ . }}</div>{{ end }}
+  </header>
 
   {{ with $featured }}
-  <section class="mb-16" aria-labelledby="selected-projects-title">
+  <section aria-labelledby="selected-projects-title">
     <h2 id="selected-projects-title" class="pf-h2">{{ T "selectedProjectsTitle" }}</h2>
     <div class="pf-featured">
       {{ range . }}
@@ -19,296 +25,155 @@
   </section>
   {{ end }}
 
-  <h2 class="pf-h2" id="other-projects-title">{{ T "otherProjectsTitle" }}</h2>
-  <p class="text-lg mb-8" style="color: var(--pf-muted)">
-    {{ if eq $lang "fr" }}Découvrez mes autres projets classés par catégorie.{{ else }}Explore my other projects by category.{{ end }}
-  </p>
+  {{ with $others }}
+  <section class="pf-section" aria-labelledby="other-projects-title">
+    <h2 class="pf-h2" id="other-projects-title">{{ T "otherProjectsTitle" }}</h2>
+    <p class="pj-lead">{{ T "projOtherLead" }} <span id="proj-count" aria-live="polite"
+       data-singular="{{ T "projCount" 1 }}" data-plural="{{ T "projCount" 99999 }}">{{ T "projCount" (len $others) }}</span></p>
 
-  <!-- Category Filter Tabs -->
-  <div class="flex flex-wrap gap-2 mb-10" id="category-tabs">
-    <button data-category="all" class="cat-tab active-tab px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200">
-      {{ if eq $lang "fr" }}Tous{{ else }}All{{ end }}
-    </button>
-    <button data-category="personnel" class="cat-tab px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200">
-      {{ if eq $lang "fr" }}Personnel{{ else }}Personal{{ end }}
-    </button>
-    <button data-category="educatif" class="cat-tab px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200">
-      {{ if eq $lang "fr" }}Éducatif{{ else }}Educational{{ end }}
-    </button>
-    <button data-category="collaboratif" class="cat-tab px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200">
-      {{ if eq $lang "fr" }}Collaboratif{{ else }}Collaborative{{ end }}
-    </button>
-    <button data-category="open-source" class="cat-tab px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200">
-      Open Source
-    </button>
-    <button data-category="lobby" class="cat-tab px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200">
-      Lobby
-    </button>
-  </div>
-
-  <!-- Projects Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
-    {{ range where $projectsData.projects "slug" "not in" $featured }}
-    <div class="project-item block group" data-category="{{ .category }}">
-      <div class="project-card flex flex-col rounded-xl overflow-hidden border border-border-primary-light dark:border-border-primary-dark bg-bg-primary-light dark:bg-bg-secondary-dark">
-        <!-- Category Badge + Image -->
-        <div class="relative h-48 overflow-hidden">
-          {{ if and .images (gt (len .images) 0) }}
-          <img src="{{ index .images 0 }}" alt="{{ .title }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          {{ else }}
-          <div class="w-full h-full bg-gradient-to-br from-gray-700 via-gray-800 to-gray-900 flex items-center justify-center">
-            <svg class="w-12 h-12 text-gray-500/40" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
-          </div>
-          {{ end }}
-          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-          <!-- Category badge -->
-          <span class="absolute top-3 left-3 z-10 category-badge category-{{ .category }}">
-            {{ if eq .category "personnel" }}{{ if eq $lang "fr" }}Personnel{{ else }}Personal{{ end }}
-            {{ else if eq .category "educatif" }}{{ if eq $lang "fr" }}Éducatif{{ else }}Educational{{ end }}
-            {{ else if eq .category "collaboratif" }}{{ if eq $lang "fr" }}Collaboratif{{ else }}Collaborative{{ end }}
-            {{ else if eq .category "open-source" }}Open Source
-            {{ else if eq .category "lobby" }}Lobby
-            {{ else }}{{ .category }}{{ end }}
-          </span>
-        </div>
-
-        <!-- Content -->
-        <div class="p-5 flex flex-col flex-grow">
-          <h3 class="text-lg md:text-xl font-bold text-text-primary-light dark:text-text-primary-dark mb-2 line-clamp-1"><a class="project-stretch" href="{{ printf "projects/%s/" .slug | absLangURL }}">{{ .title }}</a></h3>
-          <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mb-3 line-clamp-2 flex-grow">{{ .description }}</p>
-
-          <!-- Tech tags -->
-          <div class="flex flex-wrap gap-1.5 mb-4">
-            {{ $techs := split .tech "," }}
-            {{ range first 5 $techs }}
-            <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">{{ . }}</span>
-            {{ end }}
-          </div>
-
-          <!-- Action links -->
-          <div class="project-actions flex flex-wrap gap-2">
-            {{ if .code }}
-            <a href="{{ .code }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              Code
-            </a>
-            {{ end }}
-            {{ if .demo }}
-            <a href="{{ .demo }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              Demo
-            </a>
-            {{ end }}
-            {{ if .appstore }}
-            <a href="{{ .appstore }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-              App Store
-            </a>
-            {{ end }}
-            {{ if .playstore }}
-            <a href="{{ .playstore }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/></svg>
-              Google Play
-            </a>
-            {{ end }}
-            {{ if .website }}
-            <a href="{{ .website }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-600 dark:bg-blue-600 text-white hover:bg-blue-700 dark:hover:bg-blue-700 transition-colors">
-              {{ if eq $lang "fr" }}Visiter{{ else }}Visit{{ end }}
-              <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </a>
-            {{ end }}
-            {{ if .blog }}
-            <a href="{{ .blog | relLangURL }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l6 6v10a2 2 0 01-2 2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13 4v6h6M9 12h6M9 16h6"/></svg>
-              {{ if eq $lang "fr" }}Article{{ else }}Article{{ end }}
-            </a>
-            {{ end }}
-          </div>
-        </div>
-      </div>
+    {{ if gt (len $cats) 1 }}
+    <div class="pj-filters" role="group" aria-label="{{ T "projFilterLabel" }}">
+      <button type="button" class="pj-filter" data-category="all" aria-pressed="true">{{ T "blogAll" }} <span class="pj-n">{{ len $others }}</span></button>
+      {{ range $cats }}
+      <button type="button" class="pj-filter" data-category="{{ . }}" aria-pressed="false">{{ index $catLabels . | default . }} <span class="pj-n">{{ len (where $others "category" .) }}</span></button>
+      {{ end }}
     </div>
     {{ end }}
-  </div>
 
-  <!-- Pagination -->
-  <div id="proj-pagination"></div>
-
-  <!-- Empty state -->
-  <div id="no-projects" class="hidden text-center py-16">
-    <p class="text-text-secondary-light dark:text-text-secondary-dark text-lg">
-      {{ if eq $lang "fr" }}Aucun projet dans cette catégorie pour le moment.{{ else }}No projects in this category yet.{{ end }}
-    </p>
-  </div>
+    <ul class="pj-grid">
+      {{ range . }}
+      {{ $techs := slice }}{{ range split (.tech | default "") "," }}{{ with trim . " " }}{{ $techs = $techs | append . }}{{ end }}{{ end }}
+      <li class="project-item" data-category="{{ .category }}">
+        <article class="pj-card">
+          <div class="pj-media">
+            {{ with .images }}
+            <img src="{{ index . 0 }}" alt="" loading="lazy" decoding="async">
+            {{ else }}
+            <svg aria-hidden="true" width="48" height="48" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.25"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
+            {{ end }}
+          </div>
+          <div class="pj-body">
+            {{ with .category }}<p class="pj-cat">{{ index $catLabels . | default . }}</p>{{ end }}
+            <h3 class="pj-title"><a class="pj-stretch" href="{{ printf "projects/%s/" .slug | absLangURL }}">{{ .title }}</a></h3>
+            <p class="pj-desc">{{ .description }}</p>
+            {{ with $techs }}
+            <ul class="pj-tags">
+              {{ range first 3 . }}<li>{{ . }}</li>{{ end }}
+              {{ if gt (len .) 3 }}<li class="pj-tags-more">{{ T "blogMoreTags" (sub (len .) 3) }}</li>{{ end }}
+            </ul>
+            {{ end }}
+            {{ if or .code .demo .appstore .playstore .website .blog }}
+            <div class="pj-actions">
+              {{ with .website }}<a class="pj-action is-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ T "projVisit" }}<span class="sr-only">{{ $newTab }}</span></a>{{ end }}
+              {{ with .code }}<a class="pj-action" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                Code<span class="sr-only">{{ $newTab }}</span></a>{{ end }}
+              {{ with .demo }}<a class="pj-action" href="{{ . }}" target="_blank" rel="noopener noreferrer">Demo<span class="sr-only">{{ $newTab }}</span></a>{{ end }}
+              {{ with .appstore }}<a class="pj-action" href="{{ . }}" target="_blank" rel="noopener noreferrer">App Store<span class="sr-only">{{ $newTab }}</span></a>{{ end }}
+              {{ with .playstore }}<a class="pj-action" href="{{ . }}" target="_blank" rel="noopener noreferrer">Google Play<span class="sr-only">{{ $newTab }}</span></a>{{ end }}
+              {{ with .blog }}<a class="pj-action" href="{{ . | relLangURL }}">
+                <svg aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l6 6v10a2 2 0 01-2 2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13 4v6h6M9 12h6M9 16h6"/></svg>
+                {{ T "projArticle" }}</a>{{ end }}
+            </div>
+            {{ end }}
+          </div>
+        </article>
+      </li>
+      {{ end }}
+    </ul>
+    <p id="no-projects" class="pj-empty" hidden>{{ T "projNone" }}</p>
+  </section>
+  {{ end }}
 </div>
 
 <style>
-  .project-card {
-    position: relative;
-    height: 100%;
-    transition: all 0.3s ease;
-  }
-  .project-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
-    border-color: rgba(59, 130, 246, 0.4);
-  }
-  html.dark .project-card:hover {
-    border-color: rgba(59, 130, 246, 0.4);
-    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.4);
-  }
+  .pj-head { margin-bottom: 2.5rem; }
+  .pj-lead { color: var(--pf-muted); font-size: 1.0625rem; margin: -0.75rem 0 1.5rem; }
 
-  /* Whole card clickable through the title link; action links stay on top */
-  .project-stretch { color: inherit; text-decoration: none; }
-  .project-stretch::after { content: ""; position: absolute; inset: 0; }
-  .project-stretch:focus-visible { outline: none; }
-  .project-card:focus-within { outline: 2px solid #2563eb; outline-offset: 2px; }
-  .project-actions { position: relative; z-index: 1; }
-  .project-actions a { min-height: 36px; }
-  .project-actions a:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  .pj-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  .pj-filter {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-height: 44px; padding: 0 1rem; border-radius: 9999px; cursor: pointer;
+    font-size: 0.9375rem; font-weight: 600; font-family: inherit;
+    border: 1px solid var(--pf-border); background: transparent; color: var(--pf-muted);
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .pj-filter:hover { color: var(--pf-text); border-color: var(--pf-muted); }
+  .pj-filter[aria-pressed="true"] { background: var(--pf-primary); border-color: var(--pf-primary); color: #ffffff; }
+  .pj-filter:focus-visible { outline: 2px solid var(--pf-focus); outline-offset: 2px; }
+  .pj-n { font-size: 0.8125rem; font-weight: 700; opacity: 0.75; }
 
-  /* Category tabs */
-  .cat-tab {
-    min-height: 44px;
-    background: transparent;
-    color: var(--text-secondary, #6b7280);
-    border: 1px solid transparent;
-  }
-  .cat-tab:hover {
-    background: rgba(59, 130, 246, 0.08);
-    color: #3b82f6;
-  }
-  .cat-tab.active-tab {
-    background: #2563eb;
-    color: #ffffff;
-    border-color: #2563eb;
-  }
-  html.dark .cat-tab {
-    color: #9ca3af;
-  }
-  html.dark .cat-tab:hover {
-    background: rgba(59, 130, 246, 0.15);
-    color: #60a5fa;
-  }
-  html.dark .cat-tab.active-tab {
-    background: #2563eb;
-    color: #ffffff;
-  }
+  .pj-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 768px) { .pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .pj-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .project-item { display: flex; }
+  .project-item[hidden] { display: none; }
 
-  /* Category badges */
-  .category-badge {
-    padding: 3px 10px;
-    border-radius: 9999px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    backdrop-filter: blur(8px);
+  /* Same card as the blog list; the title link covers the card, the action links sit above it */
+  .pj-card {
+    position: relative; display: flex; flex-direction: column; width: 100%; overflow: hidden;
+    border: 1px solid var(--pf-border); border-radius: 0.75rem; background: var(--pf-card);
+    transition: border-color .2s ease, transform .2s ease;
   }
-  .category-personnel {
-    background: rgba(168, 85, 247, 0.85);
-    color: #fff;
-  }
-  .category-educatif {
-    background: rgba(34, 197, 94, 0.85);
-    color: #fff;
-  }
-  .category-collaboratif {
-    background: rgba(249, 115, 22, 0.85);
-    color: #fff;
-  }
-  .category-open-source {
-    background: rgba(59, 130, 246, 0.85);
-    color: #fff;
-  }
-  .category-lobby {
-    background: rgba(236, 72, 153, 0.85);
-    color: #fff;
-  }
+  .pj-card:hover { border-color: var(--pf-link); }
+  .pj-card:has(.pj-stretch:focus-visible) { outline: 2px solid var(--pf-focus); outline-offset: 3px; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .pj-card:hover { transform: translateY(-2px); } }
+  .pj-media { aspect-ratio: 16 / 9; background: var(--pf-chip); display: flex; align-items: center; justify-content: center; color: var(--pf-faint); overflow: hidden; }
+  .pj-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .pj-card:hover .pj-media img { transform: scale(1.03); } }
 
-  /* Animation */
-  .project-item {
-    transition: opacity 0.3s ease, transform 0.3s ease;
-  }
-  .project-item.hidden-card {
-    display: none;
-  }
+  .pj-body { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; flex: 1; }
+  .pj-cat { font-size: 0.8125rem; font-weight: 700; color: var(--pf-link); }
+  .pj-title { font-size: 1.125rem; line-height: 1.35; font-weight: 700; color: var(--pf-text);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pj-stretch { color: inherit; text-decoration: none; }
+  .pj-stretch::after { content: ""; position: absolute; inset: 0; }
+  .pj-stretch:focus-visible { outline: none; }
+  .pj-card:hover .pj-title { color: var(--pf-link); }
+  .pj-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--pf-muted);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pj-tags { list-style: none; margin: 0; padding: 0.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .pj-tags li { padding: 0.125rem 0.5rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background: var(--pf-chip); color: var(--pf-muted); }
+  .pj-tags .pj-tags-more { background: transparent; border: 1px solid var(--pf-border); }
 
-  /* Pagination */
-  .pag-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 0 8px; border-radius: 8px; font-size: 14px; font-weight: 500; background: rgba(107,114,128,0.1); color: #6b7280; border: 1px solid rgba(107,114,128,0.2); transition: all 0.15s; cursor: pointer; }
-  .pag-btn:hover:not(:disabled) { background: rgba(59,130,246,0.15); color: #2563eb; border-color: rgba(59,130,246,0.3); }
-  .pag-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .pag-btn.pag-active { background: #2563eb; color: #fff; border-color: #2563eb; }
-  html.dark .pag-btn { background: rgba(107,114,128,0.2); color: #9ca3af; border-color: rgba(107,114,128,0.3); }
-  html.dark .pag-btn:hover:not(:disabled) { background: rgba(59,130,246,0.2); color: #60a5fa; border-color: rgba(59,130,246,0.4); }
-  html.dark .pag-btn.pag-active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+  .pj-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.75rem; }
+  .pj-action {
+    display: inline-flex; align-items: center; gap: 0.375rem; min-height: 44px; padding: 0 0.875rem;
+    border-radius: 0.5rem; border: 1px solid var(--pf-border); color: var(--pf-text);
+    font-size: 0.875rem; font-weight: 600; text-decoration: none; background: var(--pf-card);
+  }
+  .pj-action:hover { border-color: var(--pf-muted); }
+  .pj-action.is-primary { background: var(--pf-primary); border-color: var(--pf-primary); color: #ffffff; }
+  .pj-action:focus-visible { outline: 2px solid var(--pf-focus); outline-offset: 2px; }
+
+  .pj-empty { padding: 3rem 0; text-align: center; color: var(--pf-muted); font-size: 1.0625rem; }
 </style>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  var tabs = document.querySelectorAll('.cat-tab');
+  var tabs = Array.from(document.querySelectorAll('.pj-filter'));
   var items = Array.from(document.querySelectorAll('.project-item'));
-  var emptyState = document.getElementById('no-projects');
-  var pagNav = document.getElementById('proj-pagination');
-  var ITEMS_PER_PAGE = 9;
-  var currentPage = 1;
-  var currentCat = 'all';
+  var empty = document.getElementById('no-projects');
+  var countEl = document.getElementById('proj-count');
+  if (!tabs.length) return;
 
-  function getFiltered() {
-    return items.filter(function(item) {
-      return currentCat === 'all' || item.getAttribute('data-category') === currentCat;
+  function show(cat) {
+    var n = 0;
+    items.forEach(function(item) {
+      var on = cat === 'all' || item.getAttribute('data-category') === cat;
+      item.hidden = !on;
+      if (on) n++;
     });
+    if (empty) empty.hidden = n > 0;
+    if (countEl) countEl.textContent = n === 1 ? countEl.dataset.singular : countEl.dataset.plural.replace('99999', n);
   }
-
-  function renderPage() {
-    var filtered = getFiltered();
-    var totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
-    if (currentPage > totalPages) currentPage = totalPages;
-    var start = (currentPage - 1) * ITEMS_PER_PAGE;
-    var end = start + ITEMS_PER_PAGE;
-    items.forEach(function(item) { item.classList.add('hidden-card'); });
-    filtered.slice(start, end).forEach(function(item) { item.classList.remove('hidden-card'); });
-    if (filtered.length === 0) {
-      emptyState.classList.remove('hidden');
-    } else {
-      emptyState.classList.add('hidden');
-    }
-    renderPagination(totalPages, filtered.length);
-  }
-
-  function renderPagination(totalPages, total) {
-    if (!pagNav) return;
-    if (totalPages <= 1) { pagNav.innerHTML = ''; return; }
-    var html = '<div class="flex items-center justify-center gap-2 mt-10">';
-    html += '<button onclick="projGoTo(' + (currentPage - 1) + ')" class="pag-btn"' + (currentPage <= 1 ? ' disabled' : '') + '>';
-    html += '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>';
-    for (var i = 1; i <= totalPages; i++) {
-      html += '<button onclick="projGoTo(' + i + ')" class="pag-btn' + (i === currentPage ? ' pag-active' : '') + '">' + i + '</button>';
-    }
-    html += '<button onclick="projGoTo(' + (currentPage + 1) + ')" class="pag-btn"' + (currentPage >= totalPages ? ' disabled' : '') + '>';
-    html += '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>';
-    html += '</div>';
-    pagNav.innerHTML = html;
-  }
-
-  window.projGoTo = function(page) {
-    var filtered = getFiltered();
-    var totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
-    if (page < 1 || page > totalPages) return;
-    currentPage = page;
-    renderPage();
-    document.getElementById('projects-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
 
   tabs.forEach(function(tab) {
     tab.addEventListener('click', function() {
-      tabs.forEach(function(t) { t.classList.remove('active-tab'); });
-      tab.classList.add('active-tab');
-      currentCat = tab.getAttribute('data-category');
-      currentPage = 1;
-      renderPage();
+      tabs.forEach(function(t) { t.setAttribute('aria-pressed', String(t === tab)); });
+      show(tab.getAttribute('data-category'));
     });
   });
-
-  renderPage();
 });
 </script>
 {{ end }}
