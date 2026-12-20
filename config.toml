@@ -1,5 +1,8 @@
 [module]
   [module.hugoVersion]
-    extended = true
-    min = "0.92.0" 
-    max = "0.131.0"
+    # No Sass in this theme, so the standard (non-extended) Hugo build works.
+    # Hugo 0.156 removed .Site.Data and .Site.Languages, which the layouts still use.
+    # Build with the npm Hugo (0.152, also used on Vercel): npx hugo / npm run hugo:dev.
+    extended = false
+    min = "0.92.0"
+    max = "0.155.0"

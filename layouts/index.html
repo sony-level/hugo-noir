@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ partial "portfolio-styles.html" . }}
 {{ $lang := .Language.Lang }}
-<div class="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 py-12">
+<div class="pf-home w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 py-12">
     {{ $authorData := index site.Data $lang "author" }}
     {{ $author := cond (ne $authorData nil) $authorData.author site.Params }}
 
@@ -114,7 +114,7 @@
 
         <!-- Tech Stack -->
     {{ with (index site.Data .Language.Lang "tech") }}
-        <section class="mb-20">
+        <section class="mb-20 pf-tech">
             <h2 class="text-4xl font-bold mb-4">{{ T "whatIWorkWith" }}</h2>
             <div class="tech-carousel">
                 <div class="carousel-container">
@@ -180,15 +180,18 @@
     {{ $projectsData := index site.Data $lang "projects" }}
     {{ with $projectsData }}
     {{ $featured := .featured | default slice }}
-    <section id="selected-projects" class="pf-section" aria-labelledby="selected-projects-title">
+    <section id="selected-projects" class="pf-section pf-projects-split" aria-labelledby="selected-projects-title">
+        <div class="pf-projects-main">
         <h2 id="selected-projects-title" class="pf-h2">{{ T "selectedProjectsTitle" }}</h2>
         <div class="pf-featured">
             {{ range $featured }}
                 {{ range where $projectsData.projects "slug" . }}{{ partial "featured-project.html" . }}{{ end }}
             {{ end }}
         </div>
+        </div>
 
         {{ with where .projects "slug" "not in" $featured }}
+        <div class="pf-projects-aside">
         <h3 class="pf-h3-group">{{ T "otherProjectsTitle" }}</h3>
         <ul class="pf-other">
             {{ range . }}
@@ -200,20 +203,34 @@
             </li>
             {{ end }}
         </ul>
+        </div>
         {{ end }}
-        <p class="mt-6"><a class="pf-link" href="{{ "projects/" | absLangURL }}">{{ T "allProjects" }} →</a></p>
+        <p class="pf-projects-more mt-6"><a class="pf-link" href="{{ "projects/" | absLangURL }}">{{ T "allProjects" }} →</a></p>
     </section>
     {{ end }}
 
     <!-- Experience -->
     {{ $experienceData := index site.Data $lang "experience" }}
     {{ with $experienceData.experience }}
-    <section id="experience" class="pf-section" aria-labelledby="experience-title">
+    {{/* Accordion Gallery (Framer): one panel per experience. A panel opens the
+         detail page when the entry has one; the open panel's card is shown below.
+         Without JS the host stays hidden and every card is listed as before. */}}
+    {{ $galleryItems := slice }}
+    {{ range . }}
+        {{/* gallery_image (optional) replaces image in the gallery only */}}
+        {{ $item := dict "label" .company "alt" (.gallery_image_alt | default .image_alt | default .company) }}
+        {{ with .gallery_image | default .image }}{{ $item = merge $item (dict "image" (dict "src" (. | relURL))) }}{{ end }}
+        {{ with .slug }}{{ $item = merge $item (dict "link" (printf "experience/%s/" . | absLangURL)) }}{{ else }}{{ with .proof_url }}{{ $item = merge $item (dict "link" (. | relLangURL)) }}{{ end }}{{ end }}
+        {{ $galleryItems = $galleryItems | append $item }}
+    {{ end }}
+    <section id="experience" class="pf-section" aria-labelledby="experience-title" data-exp-gallery>
         <h2 id="experience-title" class="pf-h2">{{ T "experienceTitle" }}</h2>
+        <div class="pf-exp-gallery" data-items="{{ $galleryItems | jsonify }}" data-label="{{ T "experienceGalleryLabel" }}" hidden></div>
         <div class="pf-timeline">
-            {{ range . }}{{ partial "experience-entry.html" (dict "exp" . "headingLevel" 3) }}{{ end }}
+            {{ range $i, $e := . }}{{ partial "experience-entry.html" (dict "exp" $e "headingLevel" 3 "index" $i) }}{{ end }}
         </div>
     </section>
+    <script defer src="{{ "js/accordion-gallery.js" | relURL }}"></script>
     {{ end }}
 
     <!-- Community & leadership (not jobs) -->
