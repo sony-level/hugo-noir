@@ -1,29 +1,36 @@
 {{ define "main" }}
 {{ partial "portfolio-styles.html" . }}
-<div class="max-w-4xl mx-auto px-4 py-12">
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <h1 class="text-4xl md:text-5xl font-bold">{{ .Title }}</h1>
-        {{ $authorData := index site.Data .Language.Lang "author" }}
+{{ $authorData := index site.Data .Language.Lang "author" }}
+<div class="xp w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-12">
+
+    <!-- Header: title, one-line positioning, CV -->
+    <header class="xp-head">
+        <div>
+            <h1 class="pf-hero-title">{{ .Title }}</h1>
+            <div class="xp-lead">{{ .Content }}</div>
+        </div>
         {{ with $authorData.author.cv }}
-        <a class="pf-btn pf-btn-primary" href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ T "openCVLabel" }}">
+        <a class="pf-btn pf-btn-primary xp-cv" href="{{ . | relURL }}" target="_blank" rel="noopener" aria-label="{{ T "openCVLabel" }}">
             <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
             {{ T "openCV" }}
         </a>
         {{ end }}
-    </div>
-    <div class="mb-12 bg-bg-primary-light dark:bg-bg-secondary-dark p-8 rounded-lg border border-border-primary-light dark:border-border-primary-dark">
-        <div class="intro-section">
-            <div class="text-text-secondary-light dark:text-text-secondary-dark text-3xl prose prose-invert prose-l max-w-none">
-                {{ .Content }}
-            </div>
-        </div>
-    </div>
-    <div class="pf-timeline">
-        {{ $experienceData := index site.Data .Language.Lang "experience" }}
+    </header>
+
+    <!-- Timeline: most recent first. Wide screens put the dates in their own column. -->
+    {{ $experienceData := index site.Data .Language.Lang "experience" }}
+    <ol class="xp-timeline">
         {{ range $experienceData.experience }}
-            {{ partial "experience-entry.html" (dict "exp" . "headingLevel" 2) }}
+        <li class="xp-item{{ if .current }} is-current{{ end }}">
+            <div class="xp-when">
+                <span class="xp-period">{{ .period }}</span>
+                {{ with .country }}<span class="xp-place">{{ . }}</span>{{ end }}
+            </div>
+            <span class="xp-dot" aria-hidden="true"></span>
+            {{ partial "experience-entry.html" (dict "exp" . "headingLevel" 2 "showImage" true) }}
+        </li>
         {{ end }}
-    </div>
+    </ol>
 
     {{ with index site.Data .Language.Lang "community" }}
     <section class="pf-section" aria-labelledby="community-title">
@@ -31,114 +38,37 @@
         {{ partial "community-list.html" $ }}
     </section>
     {{ end }}
-
 </div>
 
 <style>
-    .prose {
-        color: #4b5563; /* text-secondary-light */
-        font-size: 1.25rem;
-    }
-    html.dark .prose {
-        color: #9ca3af; /* text-secondary-dark */
-    }
-    .prose h1 {
-        @apply text-4xl font-bold mb-8;
-        color: #1f2937; /* text-primary-light */
-    }
-    html.dark .prose h1 {
-        color: #f3f4f6; /* text-primary-dark */
-    }
-    .prose h2 {
-        @apply text-2xl font-semibold mt-8 mb-4;
-        color: #1f2937; /* text-primary-light */
-    }
-    html.dark .prose h2 {
-        color: #f3f4f6; /* text-primary-dark */
-    }
-    .prose p {
-        color: #4b5563; /* text-secondary-light */
-        margin-bottom: 1.5rem; /* mb-6 */
-        line-height: 1.9;
-        font-size: 1.125rem;
-    }
-    html.dark .prose p {
-        color: #9ca3af; /* text-secondary-dark */
-    }
-    .prose p + p {
-        margin-top: 2rem;
-    }
-    .prose ul {
-        @apply list-disc list-inside space-y-2;
-        color: #4b5563; /* text-secondary-light */
-    }
-    html.dark .prose ul {
-        color: #9ca3af; /* text-secondary-dark */
-    }
-    .prose li {
-        color: #4b5563; /* text-secondary-light */
-    }
-    html.dark .prose li {
-        color: #9ca3af; /* text-secondary-dark */
-    }
-    .prose a {
-        @apply transition-colors duration-300;
-        color: #0284c7; /* accent-light */
-    }
-    .prose a:hover {
-        color: #0369a1; /* accent-light-hover */
-    }
-    html.dark .prose a {
-        color: #0ea5e9; /* accent-dark */
-    }
-    html.dark .prose a:hover {
-        color: #38bdf8; /* accent-dark-hover */
-    }
-    
-    .intro-section {
-        position: relative;
-    }
-    
-    .intro-section::after {
-        content: '';
-        position: absolute;
-        bottom: -20px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 100%;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(156, 163, 175, 0.5), transparent); /* border-secondary-light with alpha */
-    }
-    
-    .intro-section::after {
-        background: linear-gradient(90deg, transparent, rgba(107, 114, 128, 0.5), transparent); /* border-secondary-dark with alpha */
-    }
+    .xp-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1.5rem 2rem; margin-bottom: 3rem; }
+    .xp-head > div { max-width: 44rem; }
+    .xp-lead { margin-top: 1rem; font-size: 1.125rem; line-height: 1.7; color: var(--pf-muted); }
+    @media (min-width: 768px) { .xp-lead { font-size: 1.25rem; } }
+    .xp-lead p { margin: 0; }
+    .xp-lead strong { color: var(--pf-text); font-weight: 600; }
+    .xp-cv { flex: none; }
+    @media (max-width: 479px) { .xp-cv { width: 100%; } }
 
-    
-    .github-link {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-    }
-    
-    .github-link::after {
-        content: '';
-        position: absolute;
-        width: 0;
-        height: 1px;
-        bottom: -2px;
-        left: 0;
-        background-color: #0284c7; /* accent-light */
-        transition: width 0.3s ease-in-out;
-    }
-    
-    .github-link:hover::after {
-        width: 100%;
-    }
-    html.dark .github-link::after {
-        background-color: #0ea5e9; /* accent-dark */
+    /* Timeline rail: a hairline with one dot per entry, the current role filled */
+    .xp-timeline { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 1.5rem; }
+    .xp-timeline::before { content: ""; position: absolute; top: 0.5rem; bottom: 0.5rem; left: 0.4375rem; width: 1px; background: var(--pf-border); }
+    .xp-item { position: relative; padding-left: 2rem; }
+    .xp-dot { position: absolute; left: 0; top: 1.5rem; width: 0.9375rem; height: 0.9375rem; border-radius: 9999px; border: 2px solid var(--pf-faint); background: var(--pf-card); }
+    .xp-item.is-current .xp-dot { border-color: var(--pf-primary); background: var(--pf-primary); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18); }
+    .xp-when { display: none; }
+
+    @media (min-width: 1024px) {
+        .xp-timeline::before { left: 11.4375rem; }
+        .xp-item { display: grid; grid-template-columns: 10rem minmax(0, 1fr); column-gap: 3rem; padding-left: 0; }
+        .xp-dot { left: 11rem; }
+        .xp-when { display: flex; flex-direction: column; gap: 0.25rem; padding-top: 1.25rem; text-align: right; }
+        .xp-period { font-weight: 700; color: var(--pf-text); font-size: 0.9375rem; line-height: 1.4; }
+        .xp-place { color: var(--pf-muted); font-size: 0.875rem; }
+        .xp-item.is-current .xp-period { color: var(--pf-primary); }
+        html.dark .xp-item.is-current .xp-period { color: var(--pf-focus); }
+        /* the date column already shows it */
+        .xp-item .pf-entry-when { display: none; }
     }
 </style>
-
-
-{{ end }} 
+{{ end }}

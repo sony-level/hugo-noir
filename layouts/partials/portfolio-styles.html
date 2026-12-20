@@ -117,6 +117,57 @@
   .pf-other-title { display: block; font-weight: 600; }
   .pf-other-desc { display: block; color: var(--pf-muted); font-size: 0.875rem; margin-top: 0.25rem; line-height: 1.5; }
 
+  /* Wide screens: the page widens so "Other projects" sits to the right of
+     "Selected projects". Every section keeps its current width (51rem, the old
+     max-w-4xl minus lg:px-10) and Other projects keeps a 20rem column.
+     Below 1280px the stacked layout is unchanged. */
+  /* the swinging badge can reach past the screen edge mid-swing: clip it at the
+     screen edge instead of letting the page scroll sideways. Clipped on <main> (full
+     screen width; body would hand the overflow to the window) and not
+     .pf-home, so the full-width Experience accordion is never cut; clip (not
+     hidden) keeps the sticky Other projects column working. */
+  main:has(> .pf-home) { overflow-x: clip; }
+  @media (min-width: 1280px) {
+    .pf-home { max-width: 80rem; }
+    .pf-home > * { max-width: 51rem; margin-inline: auto; }
+    /* sections above Selected projects share its wider measure */
+    .pf-home > .pf-hero, .pf-home > .pf-tech { max-width: 74rem; }
+    /* the badge hangs right of its column on purpose (--lanyard-shift): keep that room inside the hero */
+    .pf-home > .pf-hero { padding-right: 3.5rem; }
+    .pf-home > .pf-projects-split {
+      max-width: 74rem;
+      /* main column gives way first when the viewport is just over 1280px */
+      display: grid; grid-template-columns: minmax(0, 51rem) 20rem; column-gap: 3rem; align-items: start;
+    }
+    .pf-projects-main, .pf-projects-more { grid-column: 1; }
+    .pf-projects-aside { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 1.5rem; }
+    /* same line box as the h2 next to it, so both titles share a baseline */
+    .pf-projects-aside .pf-h3-group { margin: 0 0 1.5rem; line-height: 2.7rem; }
+  }
+
+  /* Experience: Framer Accordion Gallery (static/js/accordion-gallery.js).
+     The host stays hidden without JS; the mount script then shows only the
+     card of the open panel, which keeps the section's own width.
+     The gallery itself spans the page, minus a small gutter, like the Framer
+     demo. The section is centred, so a negative left margin of half the extra
+     width lines it up; --pf-page-w (set by the script) is the page width
+     without the scrollbar, so nothing overflows sideways. */
+  .pf-exp-gallery {
+    --pf-exp-accent: var(--pf-focus);
+    --pf-exp-panel: #0a0713;
+    --pf-exp-overlay: #060010;
+    --pf-exp-gutter: clamp(1rem, 3.6vw, 3.25rem);
+    --pf-exp-width: calc(var(--pf-page-w, 100%) - 2 * var(--pf-exp-gutter));
+    width: var(--pf-exp-width);
+    max-width: none;
+    margin-left: calc((100% - var(--pf-exp-width)) / 2);
+    height: clamp(22rem, 42vw, 38rem);
+    margin-bottom: 2rem;
+  }
+  @media (max-width: 639px) {
+    .pf-exp-gallery { height: 30rem; }
+  }
+
   /* Experience and community entries */
   .pf-timeline { display: grid; gap: 1.25rem; }
   .pf-entry { border: 1px solid var(--pf-border); border-radius: 0.75rem; padding: 1.5rem; background: var(--pf-card); }
@@ -130,7 +181,10 @@
   .pf-current { display: inline-block; margin-left: 0.5rem; padding: 0.125rem 0.5rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; color: #065f46; background: #d1fae5; vertical-align: middle; }
   html.dark .pf-current { color: #a7f3d0; background: #064e3b; }
   .pf-entry .pf-facts { margin-top: 1rem; }
-  .pf-entry-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+  .pf-entry-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.5rem; }
+  /* 44px tap targets; the negative margins keep the text where it was */
+  .pf-entry-links .pf-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .pf-entry-company a, .pf-community-org a { display: inline-block; min-width: 44px; padding-block: 0.8125rem; margin-block: -0.8125rem; }
   .pf-community { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
   .pf-community li { border: 1px solid var(--pf-border); border-radius: 0.75rem; padding: 1.5rem; background: var(--pf-card); }
   .pf-community-role { font-size: 1.125rem; font-weight: 700; color: var(--pf-text); }
@@ -145,6 +199,11 @@
   .pf-article h3 a { color: var(--pf-link); text-decoration: none; }
   .pf-article h3 a:hover { text-decoration: underline; }
   .pf-article p { color: var(--pf-muted); margin-top: 0.375rem; line-height: 1.6; }
+
+  /* Experience page: an entry with an image shows it on top of the card */
+  .pf-entry.has-media { padding-top: 0; overflow: hidden; }
+  .pf-entry-media { position: relative; height: clamp(10rem, 28vw, 16rem); margin: 0 -1.5rem 1.25rem; background: #0b0b0b; }
+  .pf-entry-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
   @media (prefers-reduced-motion: reduce) {
     .pf-btn, .pf-proof a { transition: none; }
