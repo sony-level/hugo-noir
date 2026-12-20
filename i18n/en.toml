@@ -227,3 +227,109 @@ other = "What"
 [why]
 other = "Why"
 
+
+[experienceGalleryLabel]
+other = "Experience gallery: hover, focus or use the arrow keys to open a panel"
+
+[contactEmailLabel]
+other = "Email"
+
+[contactSendEmail]
+other = "Send an email"
+
+[contactCopyEmail]
+other = "Copy address"
+
+[contactCopied]
+other = "Address copied."
+
+[contactCopyFailed]
+other = "Copy failed. Select the address above instead."
+
+[contactOtherChannels]
+other = "Other channels"
+
+[contactProfile]
+other = "Profile"
+
+[contactBookTitle]
+other = "Book a 30-minute call"
+
+[contactBookText]
+other = "Pick a free slot in the calendar below."
+
+[contactBookOpen]
+other = "Open the booking page"
+
+[tableScrollLabel]
+other = "Table (scrolls horizontally)"
+
+[aboutAtAGlance]
+other = "At a glance"
+
+[aboutRole]
+other = "Role"
+
+[aboutLocation]
+other = "Based in"
+
+[aboutContactMe]
+other = "Get in touch"
+
+[aboutOpenSource]
+other = "Open source contributor"
+
+[aboutOpenSourceSince]
+other = "Since June 2024"
+
+[aboutGithubChart]
+other = "GitHub contributions over the past year"
+
+[aboutChallengeDone]
+other = "Completed"
+
+[aboutChallengeOngoing]
+other = "In progress"
+
+[aboutViewChallenge]
+other = "View challenge"
+
+[aboutViewProject]
+other = "View project"
+
+[aboutHobbies]
+other = "Hobbies"
+
+[aboutMusicText]
+other = "I enjoy listening to music, a great source of inspiration."
+
+[aboutMusicPlayer]
+other = "Deezer player: top tracks"
+
+[blogAll]
+other = "All"
+
+[blogArticles]
+one = "{{ .Count }} article"
+other = "{{ .Count }} articles"
+
+[blogFilterLabel]
+other = "Filter by category"
+
+[blogMinRead]
+other = "{{ .Count }} min read"
+
+[blogMoreTags]
+other = "+{{ .Count }}"
+
+[blogPagination]
+other = "Article pages"
+
+[blogPrev]
+other = "Previous page"
+
+[blogNext]
+other = "Next page"
+
+[blogPage]
+other = "Page"

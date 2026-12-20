@@ -226,3 +226,109 @@ other = "Quoi"
 [why]
 other = "Pourquoi"
 
+
+[experienceGalleryLabel]
+other = "Galerie des expériences : survolez, sélectionnez ou utilisez les flèches pour ouvrir un panneau"
+
+[contactEmailLabel]
+other = "Email"
+
+[contactSendEmail]
+other = "Envoyer un email"
+
+[contactCopyEmail]
+other = "Copier l’adresse"
+
+[contactCopied]
+other = "Adresse copiée."
+
+[contactCopyFailed]
+other = "La copie a échoué. Sélectionnez l’adresse ci-dessus."
+
+[contactOtherChannels]
+other = "Autres moyens de contact"
+
+[contactProfile]
+other = "Profil"
+
+[contactBookTitle]
+other = "Réserver un appel de 30 minutes"
+
+[contactBookText]
+other = "Choisissez un créneau libre dans le calendrier ci-dessous."
+
+[contactBookOpen]
+other = "Ouvrir la page de réservation"
+
+[tableScrollLabel]
+other = "Tableau (défilement horizontal)"
+
+[aboutAtAGlance]
+other = "En bref"
+
+[aboutRole]
+other = "Poste"
+
+[aboutLocation]
+other = "Basé en"
+
+[aboutContactMe]
+other = "Me contacter"
+
+[aboutOpenSource]
+other = "Contributeur open source"
+
+[aboutOpenSourceSince]
+other = "Depuis juin 2024"
+
+[aboutGithubChart]
+other = "Contributions GitHub de l’année écoulée"
+
+[aboutChallengeDone]
+other = "Terminé"
+
+[aboutChallengeOngoing]
+other = "En cours"
+
+[aboutViewChallenge]
+other = "Voir le défi"
+
+[aboutViewProject]
+other = "Voir le projet"
+
+[aboutHobbies]
+other = "Loisirs"
+
+[aboutMusicText]
+other = "J’aime écouter de la musique, une grande source d’inspiration."
+
+[aboutMusicPlayer]
+other = "Lecteur Deezer : titres les plus écoutés"
+
+[blogAll]
+other = "Tous"
+
+[blogArticles]
+one = "{{ .Count }} article"
+other = "{{ .Count }} articles"
+
+[blogFilterLabel]
+other = "Filtrer par catégorie"
+
+[blogMinRead]
+other = "{{ .Count }} min de lecture"
+
+[blogMoreTags]
+other = "+{{ .Count }}"
+
+[blogPagination]
+other = "Pages des articles"
+
+[blogPrev]
+other = "Page précédente"
+
+[blogNext]
+other = "Page suivante"
+
+[blogPage]
+other = "Page"
