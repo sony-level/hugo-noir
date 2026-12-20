@@ -1,15 +1,22 @@
 {{/* One experience entry: context → contribution → result.
-     Context: dict "exp" (entry from data/<lang>/experience.toml), "headingLevel" (3 or 2). */}}
+     Context: dict "exp" (entry from data/<lang>/experience.toml), "headingLevel" (3 or 2),
+     optional "index" (position in the home page Accordion Gallery),
+     optional "showImage" (draw the entry's image on top of the card). */}}
 {{ $e := .exp }}
 {{ $tag := printf "h%d" (.headingLevel | default 3) }}
-<article class="pf-entry" data-reveal>
+<article class="pf-entry{{ if and .showImage $e.image }} has-media{{ end }}" data-reveal{{ if isset . "index" }} data-exp-index="{{ .index }}"{{ end }}>
+  {{ if .showImage }}{{ with $e.image }}
+  <div class="pf-entry-media">
+    <img src="{{ . | relURL }}" alt="{{ $e.image_alt | default "" }}" loading="lazy" decoding="async">
+  </div>
+  {{ end }}{{ end }}
   <div class="pf-entry-top">
     <span class="pf-entry-company">
       {{ if $e.company_link }}
       <a href="{{ $e.company_link }}" target="_blank" rel="noopener noreferrer">{{ $e.company }}<span class="sr-only"> ({{ T "opensNewTab" }})</span></a>
       {{ else }}{{ $e.company }}{{ end }}
     </span>
-    <span>{{ $e.period }}{{ with $e.country }} · {{ . }}{{ end }}</span>
+    <span class="pf-entry-when">{{ $e.period }}{{ with $e.country }} · {{ . }}{{ end }}</span>
   </div>
   {{ printf "<%s class=\"pf-entry-role\">" $tag | safeHTML }}{{ $e.role }}{{ if $e.current }}<span class="pf-current">{{ T "currentRole" }}</span>{{ end }}{{ printf "</%s>" $tag | safeHTML }}
   {{ if or $e.context $e.contribution $e.result }}

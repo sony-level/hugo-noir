@@ -12,9 +12,9 @@
 {{ end }}
 
 {{ with $project }}
-<div class="max-w-7xl mx-auto px-4 py-12">
+<div class="pd w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-12">
     <!-- Back link -->
-    <a href="{{ "projects/" | absLangURL }}" class="inline-flex items-center gap-2 text-text-secondary-light dark:text-text-secondary-dark hover:text-accent-light dark:hover:text-accent-dark transition-colors duration-200 mb-8">
+    <a href="{{ "projects/" | absLangURL }}" class="pd-back inline-flex items-center gap-2 text-text-secondary-light dark:text-text-secondary-dark hover:text-accent-light dark:hover:text-accent-dark transition-colors duration-200 mb-8">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         {{ T "backToProjects" | default "Back to Projects" }}
     </a>
@@ -33,22 +33,22 @@
                 <span class="px-3 py-1 text-sm font-medium rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">{{ $tech }}</span>
                 {{ end }}
             </div>
-            <div class="flex items-center gap-2 text-text-secondary-light dark:text-text-secondary-dark">
+            <div class="flex flex-wrap items-center gap-2 text-text-secondary-light dark:text-text-secondary-dark">
                 <span class="text-xs font-semibold uppercase tracking-wide">{{ T "share" | default "Share" }}</span>
-                <div class="flex items-center gap-2">
-                    <a class="p-2 rounded-full transition-colors" style="background:#000;color:#fff" href="https://twitter.com/intent/tweet?text={{ urlquery .title }}&url={{ urlquery $shareURL }}" target="_blank" aria-label="Share on X">
+                <div class="pd-share flex flex-wrap items-center gap-2">
+                    <a class="p-2 rounded-full transition-colors" style="background:#000;color:#fff" href="https://twitter.com/intent/tweet?text={{ urlquery .title }}&url={{ urlquery $shareURL }}" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h4.5l3.3 4.7L15.1 3H20l-5.3 7.3L20 21h-4.5l-3.3-4.7L8.9 21H4l5.4-7.7L4 3Z"/></svg>
                     </a>
-                    <a class="p-2 rounded-full transition-colors" style="background:#FF4500;color:#fff" href="https://www.reddit.com/submit?url={{ urlquery $shareURL }}&title={{ urlquery .title }}" target="_blank" aria-label="Share on Reddit">
+                    <a class="p-2 rounded-full transition-colors" style="background:#FF4500;color:#fff" href="https://www.reddit.com/submit?url={{ urlquery $shareURL }}&title={{ urlquery .title }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12s4.477 10 10 10 10-4.477 10-10Zm-6.07-1.64a1.13 1.13 0 0 1 1.6.189 1.12 1.12 0 0 1-.19 1.595c.12.3.18.62.18.944 0 1.97-2.24 3.57-5 3.57s-5-1.6-5-3.57c0-.32.06-.64.18-.94a1.12 1.12 0 0 1-.19-1.6 1.13 1.13 0 0 1 1.6-.19c.52-.33 1.18-.54 1.9-.57l.72-3.38c.05-.2.28-.34.5-.28l1.94.44c.2-.34.57-.57 1-.57.64 0 1.15.5 1.15 1.13 0 .63-.51 1.14-1.15 1.14-.64 0-1.15-.51-1.15-1.14 0-.08.01-.16.03-.24l-1.6-.36-.64 3.01c.78.02 1.48.23 2 .56Zm-4.88 3.81c0-.63-.51-1.14-1.15-1.14-.63 0-1.15.51-1.15 1.14 0 .63.52 1.14 1.15 1.14.64 0 1.15-.51 1.15-1.14Zm4.5 1.55a.4.4 0 0 0-.56-.11c-.5.33-1.33.73-2.5.73-1.18 0-2-.4-2.51-.73a.4.4 0 1 0-.45.67c.66.44 1.6.9 2.96.9 1.35 0 2.28-.46 2.94-.9a.4.4 0 0 0 .12-.56Zm.14-2.69c-.63 0-1.14.51-1.14 1.14 0 .63.51 1.14 1.14 1.14.63 0 1.15-.51 1.15-1.14 0-.63-.52-1.14-1.15-1.14Z"/></svg>
                     </a>
-                    <a class="p-2 rounded-full transition-colors" style="background:#25D366;color:#fff" href="https://wa.me/?text={{ urlquery (printf "%s %s" .title $shareURL) }}" target="_blank" aria-label="Share on WhatsApp">
+                    <a class="p-2 rounded-full transition-colors" style="background:#25D366;color:#fff" href="https://wa.me/?text={{ urlquery (printf "%s %s" .title $shareURL) }}" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a10 10 0 0 0-8.7 14.93L2 22l5.2-1.36A10 10 0 1 0 12.04 2Zm0 18a7.94 7.94 0 0 1-4.07-1.12l-.29-.17-3.08.8.82-3-.19-.31A7.95 7.95 0 1 1 12.04 20Zm4.43-5.8c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.94-1.22-.72-.64-1.2-1.42-1.34-1.66-.14-.24-.01-.37.11-.49.12-.12.24-.29.36-.43.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.83-.2-.48-.41-.42-.55-.43l-.47-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.15 1.51.09.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>
                     </a>
                     <a class="p-2 rounded-full transition-colors" style="background:#E4405F;color:#fff" href="#" data-copy-link data-url="{{ $shareURL }}" aria-label="Copy link for Instagram">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm0 2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7Zm5 2.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5ZM17.5 6a1 1 0 1 1-1 1 1 1 0 0 1 1-1Z"/></svg>
                     </a>
-                    <a class="p-2 rounded-full transition-colors" style="background:#0A0A0A;color:#fff" href="https://dev.to/new?prefill={{ urlquery .title }}&canonical_url={{ urlquery $shareURL }}" target="_blank" aria-label="Save on Dev.to">
+                    <a class="p-2 rounded-full transition-colors" style="background:#0A0A0A;color:#fff" href="https://dev.to/new?prefill={{ urlquery .title }}&canonical_url={{ urlquery $shareURL }}" target="_blank" rel="noopener noreferrer" aria-label="Save on Dev.to">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm4.2 5.2H5.8v7.6h1.9c1.6 0 2.4-.8 2.4-2.4V10c0-1.6-.8-2.4-2.4-2.4Zm.1 1.6c.6 0 .9.3.9 1v3.2c0 .7-.3 1-.9 1h-.6V9.8h.6Zm6.7-1.6h-2.6v9.2h1.6v-2.7h1c1.4 0 2.2-.8 2.2-2.3v-1.9c0-1.5-.8-2.3-2.2-2.3Zm-.1 1.5c.5 0 .7.3.7.8v1.9c0 .6-.2.8-.7.8h-.9V9.7h.9ZM18.2 8h-1.7l-1.1 9.2h1.6l.2-2h1l.2 2h1.6L18.2 8Zm-.9 5.7.3-3.4.3 3.4h-.6Z"/></svg>
                     </a>
                 </div>
@@ -57,9 +57,9 @@
 
         <!-- Action links -->
         <div class="flex flex-wrap gap-3">
-            {{ if .website }}<a href="{{ .website }}" target="_blank" class="pd-btn pd-btn-primary">{{ T "visitSite" | default "Visit" }} <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>{{ end }}
-            {{ if .code }}<a href="{{ .code }}" target="_blank" class="pd-btn pd-btn-secondary"><svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> Code</a>{{ end }}
-            {{ if .demo }}<a href="{{ .demo }}" target="_blank" class="pd-btn pd-btn-secondary">Demo</a>{{ end }}
+            {{ if .website }}<a href="{{ .website }}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn-primary">{{ T "visitSite" | default "Visit" }} <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>{{ end }}
+            {{ if .code }}<a href="{{ .code }}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn-secondary"><svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> Code</a>{{ end }}
+            {{ if .demo }}<a href="{{ .demo }}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn-secondary">Demo</a>{{ end }}
             {{ if .blog }}<a href="{{ .blog | absLangURL }}" class="pd-btn pd-btn-secondary"><svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l6 6v10a2 2 0 01-2 2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13 4v6h6M9 12h6M9 16h6"/></svg> {{ T "readArticle" | default "Article" }}</a>{{ end }}
             {{ if .github }}
             <a class="github-button"
@@ -69,7 +69,7 @@
                data-show-count="true"
                aria-label="Star on GitHub">Star</a>
             {{ end }}
-            {{ if .dockerhub }}<a href="{{ .dockerhub }}" target="_blank" class="pd-btn pd-btn-secondary"><svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338 0-.676.03-1.01.09-.248-1.827-1.66-2.782-1.724-2.826l-.355-.23-.23.356c-.29.443-.496.958-.595 1.486-.104.579-.05 1.147.14 1.676-.206.12-.566.29-1.09.44a4.062 4.062 0 01-1.046.09H.451L.389 10.78c-.03.24-.242 2.4.818 4.597.63 1.31 1.576 2.277 2.812 2.888.766.384 1.58.62 2.424.706a9.046 9.046 0 002.67-.067 11.05 11.05 0 001.84-.35c.568-.17 1.12-.392 1.647-.664.585-.305 1.14-.686 1.652-1.132.173-.15.33-.3.48-.457.42.315.912.554 1.446.71.614.178 1.27.268 1.93.268.812 0 1.626-.14 2.415-.424 1.18-.42 2.212-1.14 2.992-2.086.88-1.062 1.404-2.37 1.516-3.782l.015-.217-.23-.156z"/></svg> Docker Hub</a>{{ end }}
+            {{ if .dockerhub }}<a href="{{ .dockerhub }}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn-secondary"><svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338 0-.676.03-1.01.09-.248-1.827-1.66-2.782-1.724-2.826l-.355-.23-.23.356c-.29.443-.496.958-.595 1.486-.104.579-.05 1.147.14 1.676-.206.12-.566.29-1.09.44a4.062 4.062 0 01-1.046.09H.451L.389 10.78c-.03.24-.242 2.4.818 4.597.63 1.31 1.576 2.277 2.812 2.888.766.384 1.58.62 2.424.706a9.046 9.046 0 002.67-.067 11.05 11.05 0 001.84-.35c.568-.17 1.12-.392 1.647-.664.585-.305 1.14-.686 1.652-1.132.173-.15.33-.3.48-.457.42.315.912.554 1.446.71.614.178 1.27.268 1.93.268.812 0 1.626-.14 2.415-.424 1.18-.42 2.212-1.14 2.992-2.086.88-1.062 1.404-2.37 1.516-3.782l.015-.217-.23-.156z"/></svg> Docker Hub</a>{{ end }}
         </div>
 
         <!-- Banner Image -->
@@ -113,7 +113,7 @@
 
     <!-- Mobile TOC -->
     <details class="lg:hidden mb-6 p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-neutral-800/50">
-        <summary class="text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark cursor-pointer">{{ T "tableOfContents" | default "Table des matières" }}</summary>
+        <summary class="pd-toc-summary text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark cursor-pointer">{{ T "tableOfContents" | default "Table des matières" }}</summary>
         <nav class="toc-nav mt-3 text-sm">
             {{ $.Page.TableOfContents }}
         </nav>
@@ -215,7 +215,7 @@
                 </h2>
                 <div class="flex flex-wrap gap-4">
                     {{ if .appstore }}
-                    <a href="{{ .appstore }}" target="_blank" class="pd-store-badge">
+                    <a href="{{ .appstore }}" target="_blank" rel="noopener noreferrer" class="pd-store-badge">
                         <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
                         <div>
                             <div class="text-[10px] uppercase tracking-wider opacity-80">{{ T "downloadOn" | default "Download on the" }}</div>
@@ -224,7 +224,7 @@
                     </a>
                     {{ end }}
                     {{ if .playstore }}
-                    <a href="{{ .playstore }}" target="_blank" class="pd-store-badge">
+                    <a href="{{ .playstore }}" target="_blank" rel="noopener noreferrer" class="pd-store-badge">
                         <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/></svg>
                         <div>
                             <div class="text-[10px] uppercase tracking-wider opacity-80">{{ T "getItOn" | default "GET IT ON" }}</div>
@@ -240,22 +240,14 @@
             {{ if .tools }}
             <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
                 <h2 class="text-2xl font-bold mb-6 text-text-primary-light dark:text-text-primary-dark">{{ T "techUsed" | default "Technologies & Tools" }}</h2>
-                <div class="pd-tech-carousel">
-                    <div class="pd-tech-track">
-                        {{ range .tools }}
-                        <div class="pd-tech-item">
-                            <i class="{{ .icon }}"></i>
-                            <span>{{ .name }}</span>
-                        </div>
-                        {{ end }}
-                        {{ range .tools }}
-                        <div class="pd-tech-item">
-                            <i class="{{ .icon }}"></i>
-                            <span>{{ .name }}</span>
-                        </div>
-                        {{ end }}
-                    </div>
-                </div>
+                <ul class="pd-tech-list">
+                    {{ range .tools }}
+                    <li class="pd-tech-item">
+                        <i class="{{ .icon }}" aria-hidden="true"></i>
+                        <span>{{ .name }}</span>
+                    </li>
+                    {{ end }}
+                </ul>
             </div>
             {{ end }}
 
@@ -310,71 +302,31 @@
             </div>
             {{ end }}
 
-            <!-- Comments Mobile -->
-            <div class="lg:hidden mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
+            <!-- Comments (GitHub Discussions via giscus) -->
+            <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
                 <h3 class="text-xl font-bold mb-6 text-text-primary-light dark:text-text-primary-dark flex items-center gap-2">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
                     {{ T "comments" | default "Commentaires" }}
                 </h3>
+<script>
+// giscus theme: the rounded portfolio themes (static/css/giscus-*.css) are fetched by
+// giscus.app from this site, which only works over public HTTPS with the CORS header set
+// in vercel.json. Anywhere else (localhost, LAN) giscus could not load them and would show
+// an unstyled, invisible comment box, so fall back to the stock GitHub themes there.
+window.giscusThemeFor = window.giscusThemeFor || function(dark) {
+    var local = /^(localhost|127\.|0\.0\.0\.0|\[::1\]|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
+    if (location.protocol !== 'https:' || local) return dark ? 'dark_dimmed' : 'light';
+    return location.origin + (dark ? '/css/giscus-dark.css' : '/css/giscus-light.css');
+};
+</script>
                 <div id="giscus-container-mobile-pd"></div>
                 <script>
                 (function() {
-                    function getGiscusTheme() { return document.documentElement.classList.contains('dark') ? 'dark_dimmed' : 'light'; }
-                    document.addEventListener('DOMContentLoaded', function() {
+                    function getGiscusTheme() { return window.giscusThemeFor(document.documentElement.classList.contains('dark')); }
+                    function loadGiscus() {
                         var container = document.getElementById('giscus-container-mobile-pd');
                         if (!container || container.querySelector('iframe')) return;
-                        var desktopSidebar = document.querySelector('#giscus-container-pd');
-                        if (desktopSidebar && desktopSidebar.closest('aside') && window.getComputedStyle(desktopSidebar.closest('aside')).display !== 'none') return;
                         var script = document.createElement('script');
-                        script.src = 'https://giscus.app/client.js';
-                        script.setAttribute('data-repo', '{{ site.Params.giscus.repo }}');
-                        script.setAttribute('data-repo-id', '{{ site.Params.giscus.repoId }}');
-                        script.setAttribute('data-category', '{{ site.Params.giscus.category }}');
-                        script.setAttribute('data-category-id', '{{ site.Params.giscus.categoryId }}');
-                        script.setAttribute('data-mapping', 'title');
-                        script.setAttribute('data-strict', '1');
-                        script.setAttribute('data-reactions-enabled', '1');
-                        script.setAttribute('data-emit-metadata', '1');
-                        script.setAttribute('data-input-position', 'top');
-                        script.setAttribute('data-theme', getGiscusTheme());
-                        script.setAttribute('data-lang', '{{ $.Page.Language.Lang }}');
-                        script.setAttribute('data-loading', 'lazy');
-                        script.crossOrigin = 'anonymous'; script.async = true;
-                        container.appendChild(script);
-                    });
-                })();
-                </script>
-            </div>
-        </div>
-
-        <!-- Comments Right Sidebar (desktop) -->
-        <aside class="hidden lg:block lg:w-80 shrink-0 order-3">
-            <div class="sticky top-8">
-                <h4 class="text-sm font-bold uppercase tracking-wider text-text-primary-light dark:text-text-primary-dark mb-4 flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                    {{ T "comments" | default "Commentaires" }}
-                </h4>
-
-                <!-- GitHub login prompt -->
-                <div id="gh-login-prompt-pd" class="mb-4 p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-neutral-800/50 flex items-center gap-3">
-                    <div class="shrink-0 w-8 h-8 rounded-full bg-gray-900 dark:bg-white flex items-center justify-center">
-                        <svg class="w-5 h-5 text-white dark:text-gray-900" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-xs font-medium text-gray-700 dark:text-gray-200">{{ T "ghLoginTitle" | default "Connectez-vous avec GitHub" }}</p>
-                        <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-0.5">{{ T "ghLoginDescShort" | default "Pour commenter via GitHub Discussions" }}</p>
-                    </div>
-                </div>
-
-                <!-- Giscus widget -->
-                <div id="giscus-container-pd" class="comments-sidebar-widget max-h-[70vh] overflow-y-auto pr-1"></div>
-                <script>
-                (function() {
-                    function getGiscusTheme() { return document.documentElement.classList.contains('dark') ? 'dark_dimmed' : 'light'; }
-                    function loadGiscus() {
-                        const container = document.getElementById('giscus-container-pd');
-                        if (!container || container.querySelector('iframe')) return;
-                        const script = document.createElement('script');
                         script.src = 'https://giscus.app/client.js';
                         script.setAttribute('data-repo', '{{ site.Params.giscus.repo }}');
                         script.setAttribute('data-repo-id', '{{ site.Params.giscus.repoId }}');
@@ -392,7 +344,7 @@
                         container.appendChild(script);
                     }
                     function updateGiscusTheme() {
-                        const iframe = document.querySelector('iframe.giscus-frame');
+                        var iframe = document.querySelector('iframe.giscus-frame');
                         if (!iframe) return;
                         iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: getGiscusTheme() } } }, 'https://giscus.app');
                     }
@@ -403,20 +355,16 @@
                     else { loadGiscus(); }
                 })();
                 </script>
-                <noscript>
-                    <p class="text-xs text-gray-500 dark:text-gray-400 text-center py-4">
-                        {{ T "commentsRequireJS" | default "Les commentaires nécessitent JavaScript et une connexion GitHub." }}
-                    </p>
-                </noscript>
+                <noscript><p class="text-sm text-gray-500 dark:text-gray-400">{{ T "commentsRequireJS" | default "Les commentaires nécessitent JavaScript et une connexion GitHub." }}</p></noscript>
             </div>
-        </aside>
+        </div>
     </div>
 </div>
 
 <!-- Mermaid for architecture diagrams -->
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+{{ partial "diagram-libs.html" (dict "page" $.Page "where" "body") }}
 <!-- Excalidraw for interactive diagrams -->
-<script type="module" src="https://unpkg.com/@excalidraw/excalidraw@0.17.0/dist/excalidraw.min.js"></script>
+
 
 <style>
     /* Blog content base */
@@ -448,6 +396,11 @@
     html.dark .blog-content th { background: #1f2937; border-color: #374151; color: #e5e7eb; }
     .blog-content td { padding: 0.75rem 1rem; border: 1px solid #e5e7eb; vertical-align: top; }
     html.dark .blog-content td { border-color: #374151; }
+    /* long URLs and words wrap instead of widening the page on phones */
+    .blog-content { overflow-wrap: anywhere; }
+    .blog-content .table-scroll { overflow-x: auto; margin: 1.5rem 0; max-width: 100%; }
+    .blog-content .table-scroll > table { margin: 0; overflow-wrap: normal; }
+    .blog-content .table-scroll:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; border-radius: 0.25rem; }
     .blog-content .footnotes { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.875rem; color: #6b7280; }
     html.dark .blog-content .footnotes { border-top-color: #374151; color: #9ca3af; }
 
@@ -512,7 +465,10 @@
     .lightbox-close:hover { background: rgba(255,255,255,0.3); }
 
     /* Buttons */
-    .pd-btn { display: inline-flex; align-items: center; padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 600; transition: all 0.2s; }
+    .pd-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 600; transition: all 0.2s; }
+    .pd-back { min-height: 44px; }
+    .pd-toc-summary { min-height: 44px; display: flex; align-items: center; }
+    .pd-share a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; }
     .pd-btn-primary { background-color: #0284c7; color: #fff; }
     .pd-btn-primary:hover { background-color: #0369a1; }
     html.dark .pd-btn-primary { background-color: #0ea5e9; }
@@ -523,8 +479,8 @@
     html.dark .pd-btn-secondary:hover { background-color: #1f2937; }
 
     /* Sidebar cards */
-    .pd-sidebar-card { padding: 1rem; border-radius: 0.75rem; border: 1px solid #e5e7eb; background-color: #fafafa; }
-    html.dark .pd-sidebar-card { border-color: #374151; background-color: #1a1a1a; }
+    .pd-sidebar-card { padding-top: 1rem; border-top: 1px solid #e5e7eb; }
+    html.dark .pd-sidebar-card { border-top-color: #374151; }
     .pd-sidebar-icon { width: 1.75rem; height: 1.75rem; display: flex; align-items: center; justify-content: center; border-radius: 0.375rem; background-color: #e0f2fe; color: #0284c7; }
     html.dark .pd-sidebar-icon { background-color: #0c4a6e; color: #38bdf8; }
 
@@ -535,28 +491,27 @@
     html.dark .pd-store-badge:hover { background-color: #1e293b; }
 
     /* Tech carousel */
-    .pd-tech-carousel { width: 100%; overflow: hidden; mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); }
-    .pd-tech-track { display: flex; width: fit-content; gap: 0.25rem; animation: pd-scroll 25s linear infinite; will-change: transform; }
-    .pd-tech-carousel:hover .pd-tech-track { animation-play-state: paused; }
-    .pd-tech-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem 0.75rem; border-radius: 0.5rem; white-space: nowrap; }
+    .pd-tech-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+    .pd-tech-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0; }
     .pd-tech-item i { font-size: 1.75rem; }
     .pd-tech-item span { font-size: 1rem; font-weight: 500; color: #374151; }
     html.dark .pd-tech-item span { color: #d1d5db; }
-    @keyframes pd-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 </style>
 
 <script>
 (function() {
     document.addEventListener('DOMContentLoaded', function() {
-        // Initialize Mermaid
+        // Initialize Mermaid (only loaded on pages with a ```mermaid fence, see partials/diagram-libs.html)
         var isDark = document.documentElement.classList.contains('dark');
-        mermaid.initialize({
-            startOnLoad: false,
-            theme: isDark ? 'dark' : 'default',
-            securityLevel: 'loose',
-            flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
-            fontFamily: 'Inter, system-ui, sans-serif'
-        });
+        if (window.mermaid) {
+            mermaid.initialize({
+                startOnLoad: false,
+                theme: isDark ? 'dark' : 'default',
+                securityLevel: 'loose',
+                flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+                fontFamily: 'Inter, system-ui, sans-serif'
+            });
+        }
 
         // Lightbox
         var lb = document.createElement('div');

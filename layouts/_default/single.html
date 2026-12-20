@@ -169,11 +169,22 @@
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
                     {{ T "comments" | default "Commentaires" }}
                 </h3>
+<script>
+// giscus theme: the rounded portfolio themes (static/css/giscus-*.css) are fetched by
+// giscus.app from this site, which only works over public HTTPS with the CORS header set
+// in vercel.json. Anywhere else (localhost, LAN) giscus could not load them and would show
+// an unstyled, invisible comment box, so fall back to the stock GitHub themes there.
+window.giscusThemeFor = window.giscusThemeFor || function(dark) {
+    var local = /^(localhost|127\.|0\.0\.0\.0|\[::1\]|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
+    if (location.protocol !== 'https:' || local) return dark ? 'dark_dimmed' : 'light';
+    return location.origin + (dark ? '/css/giscus-dark.css' : '/css/giscus-light.css');
+};
+</script>
                 <div id="giscus-container-mobile"></div>
                 <script>
                 (function() {
                     function getGiscusTheme() {
-                        return document.documentElement.classList.contains('dark') ? 'dark_dimmed' : 'light';
+                        return window.giscusThemeFor(document.documentElement.classList.contains('dark'));
                     }
                     document.addEventListener('DOMContentLoaded', function() {
                         var container = document.getElementById('giscus-container-mobile');
@@ -238,7 +249,7 @@
                 <script>
                 (function() {
                     function getGiscusTheme() {
-                        return document.documentElement.classList.contains('dark') ? 'dark_dimmed' : 'light';
+                        return window.giscusThemeFor(document.documentElement.classList.contains('dark'));
                     }
                     function loadGiscus() {
                         const container = document.getElementById('giscus-container');
@@ -339,9 +350,9 @@
 
 <!-- Prism.js chargé depuis baseof.html -->
 <!-- Mermaid for architecture diagrams -->
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+{{ partial "diagram-libs.html" (dict "page" $.Page "where" "body") }}
 <!-- Excalidraw for interactive diagrams -->
-<script type="module" src="https://unpkg.com/@excalidraw/excalidraw@0.17.0/dist/excalidraw.min.js"></script>
+
 
 <style>
     /* Blog content base */
@@ -372,6 +383,11 @@
     html.dark .blog-content th { background: #1f2937; border-color: #374151; color: #e5e7eb; }
     .blog-content td { padding: 0.75rem 1rem; border: 1px solid #e5e7eb; vertical-align: top; }
     html.dark .blog-content td { border-color: #374151; }
+    /* long URLs and words wrap instead of widening the page on phones */
+    .blog-content { overflow-wrap: anywhere; }
+    .blog-content .table-scroll { overflow-x: auto; margin: 1.5rem 0; max-width: 100%; }
+    .blog-content .table-scroll > table { margin: 0; overflow-wrap: normal; }
+    .blog-content .table-scroll:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; border-radius: 0.25rem; }
     .blog-content .footnotes { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.875rem; color: #6b7280; }
     html.dark .blog-content .footnotes { border-top-color: #374151; color: #9ca3af; }
 
@@ -638,6 +654,8 @@
                             var copyBtn = document.createElement('button');
                             copyBtn.type = 'button';
                             copyBtn.className = 'tab-copy-btn';
+                            var FRL = document.documentElement.lang === 'fr';
+                            copyBtn.setAttribute('aria-label', FRL ? 'Copier le code' : 'Copy code');
                             copyBtn.innerHTML = copyIcon;
                             copyBtn.addEventListener('click', function() {
                                 var text = tabCode ? tabCode.textContent : pre.textContent;
