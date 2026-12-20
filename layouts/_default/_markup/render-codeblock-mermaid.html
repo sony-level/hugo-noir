@@ -1,0 +1,5 @@
+{{- /* ```mermaid fences: Chroma has no Mermaid lexer and would output
+       "language-fallback", so the page scripts never found the diagram.
+       Keep the source as plain text with the class they look for
+       (html/template escapes .Inner itself: no htmlEscape here). */ -}}
+<pre class="mermaid-source"><code class="language-mermaid" data-lang="mermaid">{{ .Inner }}</code></pre>
