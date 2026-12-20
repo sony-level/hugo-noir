@@ -230,23 +230,23 @@
             }
             @media (max-width: 480px) { .ide-wrapper pre code { font-size: 0.8rem; } }
             .ide-wrapper pre code .token { background: transparent !important; }
-            .ide-wrapper .token.comment, .ide-wrapper .token.prolog,
-            .ide-wrapper .token.doctype, .ide-wrapper .token.cdata, .ide-wrapper .token.shebang { color: var(--tok-comment); font-style: italic; }
-            .ide-wrapper .token.keyword, .ide-wrapper .token.tag, .ide-wrapper .token.selector,
-            .ide-wrapper .token.rule, .ide-wrapper .token.important, .ide-wrapper .token.atrule { color: var(--tok-keyword); }
-            .ide-wrapper .token.string, .ide-wrapper .token.attr-value,
-            .ide-wrapper .token.char, .ide-wrapper .token.regex { color: var(--tok-string); }
-            .ide-wrapper .token.number, .ide-wrapper .token.boolean, .ide-wrapper .token.constant { color: var(--tok-number); }
-            .ide-wrapper .token.function, .ide-wrapper .token.function-name { color: var(--tok-function); }
-            .ide-wrapper .token.class-name, .ide-wrapper .token.builtin { color: var(--tok-class); }
-            .ide-wrapper .token.attr-name, .ide-wrapper .token.property, .ide-wrapper .token.parameter { color: var(--tok-property); }
-            .ide-wrapper .token.operator, .ide-wrapper .token.entity, .ide-wrapper .token.url { color: var(--tok-operator); background: none; }
-            .ide-wrapper .token.punctuation { color: var(--code-muted); }
-            .ide-wrapper .token.variable, .ide-wrapper .token.symbol, .ide-wrapper .token.assign-left { color: var(--tok-variable); }
-            .ide-wrapper .token.inserted { color: var(--tok-inserted); }
-            .ide-wrapper .token.deleted { color: var(--tok-deleted); }
-            .ide-wrapper .token.bold { font-weight: bold; }
-            .ide-wrapper .token.italic { font-style: italic; }
+            :is(.ide-wrapper, .tab-panel) .token.comment, :is(.ide-wrapper, .tab-panel) .token.prolog,
+            :is(.ide-wrapper, .tab-panel) .token.doctype, :is(.ide-wrapper, .tab-panel) .token.cdata, :is(.ide-wrapper, .tab-panel) .token.shebang { color: var(--tok-comment); font-style: italic; }
+            :is(.ide-wrapper, .tab-panel) .token.keyword, :is(.ide-wrapper, .tab-panel) .token.tag, :is(.ide-wrapper, .tab-panel) .token.selector,
+            :is(.ide-wrapper, .tab-panel) .token.rule, :is(.ide-wrapper, .tab-panel) .token.important, :is(.ide-wrapper, .tab-panel) .token.atrule { color: var(--tok-keyword); }
+            :is(.ide-wrapper, .tab-panel) .token.string, :is(.ide-wrapper, .tab-panel) .token.attr-value,
+            :is(.ide-wrapper, .tab-panel) .token.char, :is(.ide-wrapper, .tab-panel) .token.regex { color: var(--tok-string); }
+            :is(.ide-wrapper, .tab-panel) .token.number, :is(.ide-wrapper, .tab-panel) .token.boolean, :is(.ide-wrapper, .tab-panel) .token.constant { color: var(--tok-number); }
+            :is(.ide-wrapper, .tab-panel) .token.function, :is(.ide-wrapper, .tab-panel) .token.function-name { color: var(--tok-function); }
+            :is(.ide-wrapper, .tab-panel) .token.class-name, :is(.ide-wrapper, .tab-panel) .token.builtin { color: var(--tok-class); }
+            :is(.ide-wrapper, .tab-panel) .token.attr-name, :is(.ide-wrapper, .tab-panel) .token.property, :is(.ide-wrapper, .tab-panel) .token.parameter { color: var(--tok-property); }
+            :is(.ide-wrapper, .tab-panel) .token.operator, :is(.ide-wrapper, .tab-panel) .token.entity, :is(.ide-wrapper, .tab-panel) .token.url { color: var(--tok-operator); background: none; }
+            :is(.ide-wrapper, .tab-panel) .token.punctuation { color: var(--code-muted); }
+            :is(.ide-wrapper, .tab-panel) .token.variable, :is(.ide-wrapper, .tab-panel) .token.symbol, :is(.ide-wrapper, .tab-panel) .token.assign-left { color: var(--tok-variable); }
+            :is(.ide-wrapper, .tab-panel) .token.inserted { color: var(--tok-inserted); }
+            :is(.ide-wrapper, .tab-panel) .token.deleted { color: var(--tok-deleted); }
+            :is(.ide-wrapper, .tab-panel) .token.bold { font-weight: bold; }
+            :is(.ide-wrapper, .tab-panel) .token.italic { font-style: italic; }
             /* Inline code: keeps its background on every line it wraps onto and
                breaks long paths instead of overflowing on phones. */
             :not(pre) > code {
@@ -256,79 +256,46 @@
             /* quotes use a muted grey: keep inline code readable inside them */
             html:not(.dark) blockquote :not(pre) > code, html:not(.dark) blockquote code { color: #374151; }
 
-            /* ── Tabs shortcode ── */
-            .tabs-component { margin: 1.5rem 0; }
-
+            /* ── Tabs shortcode: same frame, colours and type as the code blocks above ── */
+            .tabs-component {
+                margin: 1.5rem 0; border-radius: 0.625rem; overflow: hidden;
+                background: var(--code-bg); border: 1px solid var(--code-border);
+            }
             .tabs-header {
-                display: flex;
-                gap: 0;
-                border-bottom: 2px solid #374151;
-                margin-bottom: 0;
-                flex-wrap: wrap;
+                display: flex; flex-wrap: wrap; gap: 0; margin: 0; padding: 0 0.375rem;
+                background: var(--code-head-bg); border-bottom: 1px solid var(--code-border);
             }
-
             .tab-btn {
-                padding: 0.5rem 1.1rem;
-                font-size: 0.82rem;
-                font-weight: 600;
-                border: none;
-                background: transparent;
-                cursor: pointer;
-                color: #9ca3af;
-                border-bottom: 2px solid transparent;
-                margin-bottom: -2px;
-                transition: color 0.15s, border-color 0.15s;
-                font-family: inherit;
+                min-height: 2.5rem; padding: 0.5rem 0.875rem; margin-bottom: -1px;
+                font-size: 0.8125rem; font-weight: 600; font-family: inherit;
+                border: none; border-bottom: 2px solid transparent; background: transparent;
+                color: var(--code-muted); cursor: pointer;
+                transition: color 0.15s ease, border-color 0.15s ease;
             }
-            .tab-btn:hover { color: #e5e7eb; }
-            .tab-btn.active {
-                color: #f3f4f6;
-                border-bottom-color: #3b82f6;
+            .tab-btn:hover { color: var(--code-text); }
+            .tab-btn.active { color: var(--code-text); border-bottom-color: var(--code-focus); }
+            .tab-btn:focus-visible { outline: 2px solid var(--code-focus); outline-offset: -2px; border-radius: 0.375rem; }
+            .tab-panel { position: relative; background: transparent; border: none; padding: 1rem 1.125rem; }
+            .tab-panel pre { margin: 0 !important; padding: 0 !important; background: transparent !important; border: none !important; overflow-x: auto; }
+            .tab-panel pre code, .tab-panel code[class*="language-"] {
+                display: block; padding: 0; background: transparent !important; color: var(--code-text) !important;
+                font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+                font-size: 0.84rem; line-height: 1.7; white-space: pre; text-shadow: none;
             }
-            html:not(.dark) .tab-btn { color: #6b7280; }
-            html:not(.dark) .tab-btn:hover { color: #111827; }
-            html:not(.dark) .tab-btn.active {
-                color: #111827;
-                border-bottom-color: #2563eb;
-            }
-            html:not(.dark) .tabs-header { border-bottom-color: #d1d5db; }
-
-            .tab-panel {
-                background: #1e1e2e;
-                border: 1px solid #374151;
-                border-top: none;
-                border-radius: 0 0 0.5rem 0.5rem;
-                padding: 1rem 1.25rem;
-            }
-            html:not(.dark) .tab-panel {
-                background: #f8fafc;
-                border-color: #d1d5db;
-            }
-            .tab-panel pre {
-                margin: 0 !important;
-                background: transparent !important;
-                padding: 0 !important;
-            }
-            .tab-panel code { font-size: 0.82rem; }
+            .tab-panel :is(pre, code) .token { background: transparent !important; }
             .tab-copy-btn {
                 position: absolute; top: 0.5rem; right: 0.5rem;
-                display: flex; align-items: center; gap: 5px;
-                padding: 4px 10px; border-radius: 6px;
-                border: 1px solid rgba(255,255,255,0.12);
-                background: rgba(255,255,255,0.06);
-                color: rgba(255,255,255,0.55);
-                font-size: 0.7rem; font-weight: 500;
-                cursor: pointer; transition: all 0.2s ease;
+                display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
+                min-height: 2rem; min-width: 2rem; padding: 0 0.625rem; border-radius: 0.375rem;
+                border: 1px solid var(--code-border); background: var(--code-copy-bg); color: var(--code-muted);
+                font-size: 0.75rem; font-weight: 600; cursor: pointer;
+                transition: background-color 0.15s ease, color 0.15s ease;
             }
-            html:not(.dark) .tab-copy-btn {
-                border-color: rgba(0,0,0,0.12);
-                background: rgba(0,0,0,0.04);
-                color: rgba(0,0,0,0.45);
-            }
-            .tab-copy-btn:hover { background: rgba(255,255,255,0.14); color: #e0e0e0; }
-            html:not(.dark) .tab-copy-btn:hover { background: rgba(0,0,0,0.1); color: #111; }
-            .tab-copy-btn.copied { background: #28c840; color: #fff; border-color: #28c840; }
+            .tab-copy-btn:hover { background: var(--code-copy-hover); color: var(--code-text); }
+            .tab-copy-btn:focus-visible { outline: 2px solid var(--code-focus); outline-offset: 2px; }
+            .tab-copy-btn.copied { background: #1a7f37; color: #ffffff; border-color: #1a7f37; }
         </style>
+        {{ partial "diagram-libs.html" (dict "page" . "where" "head") }}
     </head>
     <body class="min-h-screen bg-bg-primary-light dark:bg-bg-primary-dark text-text-primary-light dark:text-text-primary-dark">
         {{ partial "header" . }}
